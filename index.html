@@ -1,190 +1,974 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
-
-
 <head>
-    <meta charset="utf-8">
-    <title> Akash Patil</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akash Patil — Red Team · Bug Bounty · AI/LLM Security</title>
+<meta name="description" content="Akash 'Sky' Patil — Cyber Security Risk Manager (Red Team) at HDFC Bank, Mumbai. 6+ years in offensive security, independent researcher on Synack, HackerOne, YesWeHack and Bugcrowd, 8 CVEs, 55 halls of fame. Web, API, mobile, thick client, infrastructure and AI/LLM security testing.">
+<link rel="canonical" href="https://akashpatil.me/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Akash Patil">
+<meta property="og:title" content="Akash Patil — Red Team · Bug Bounty · AI/LLM Security">
+<meta property="og:description" content="Offensive security professional from Mumbai. Red team ops, VAPT, bug bounty and AI/LLM security testing — 6+ years, 8 CVEs, 55 halls of fame.">
+<meta property="og:image" content="https://akashpatil.me/img/2.jpg">
+<meta property="og:url" content="https://akashpatil.me/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@skypatil98">
+<meta name="theme-color" content="#030504">
+<link rel="icon" type="image/png" href="img/favi.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>(function(h){h.className+=' js';try{if(localStorage.getItem('ap-mode')==='light'){h.className+=' light';var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute('content','#eef3ef');}if(sessionStorage.getItem('ap-booted')||matchMedia('(prefers-reduced-motion: reduce)').matches)h.className+=' booted';}catch(e){}})(document.documentElement);</script>
 
-    <link rel="icon" type="image/x-icon" href="img/favi.png">
-    
-    <!-- Template Google Fonts -->
-    <link href="https://fonts.googleapis.com/css?family=Poppins:400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,400i,600,600i,700" rel="stylesheet">
+<!-- Google Analytics (same ID as your current site) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VXQGHZ8JGY"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VXQGHZ8JGY');</script>
+<!-- AdSense is off on this page because auto-ads drop blocks into the layout. To turn it back on, uncomment the next line. -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9055502209907299" crossorigin="anonymous"></script> -->
 
-    <!-- Template CSS Files -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/preloader.min.css" rel="stylesheet">
-    <link href="css/circle.css" rel="stylesheet">
-    <link href="css/font-awesome.min.css" rel="stylesheet">
-    <link href="css/fm.revealator.jquery.min.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
+<style>
+:root{
+  --acc-d:#00ff9c;--acc-d-rgb:0,255,156;
+  --acc-l:#007a50;--acc-l-rgb:0,122,80;
+  --acc:var(--acc-d);--acc-rgb:var(--acc-d-rgb);
+  --bg:#030504;--bg-rgb:3,5,4;--panel:rgba(5,11,8,.78);
+  --text:#d6f5e6;--muted:#6f9f88;--hi:#ffffff;--on-acc:#020403;
+  --cyan:#00e5ff;--cyan-rgb:0,229,255;--mag:#ff2bd6;--mag-rgb:255,43,214;--amber:#ffb000;
+  --scan:rgba(0,0,0,.22);--vig:rgba(0,0,0,.8);--gauge-in:#040a07;
+  --mono:'Share Tech Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --disp:'Orbitron',system-ui,sans-serif;
+  color-scheme:dark;
+}
+/* light mode ("daylight ops") — terminal windows and the boot screen stay dark on purpose */
+html.light{
+  --acc:var(--acc-l);--acc-rgb:var(--acc-l-rgb);
+  --bg:#eef3ef;--bg-rgb:238,243,239;--panel:rgba(255,255,255,.72);
+  --text:#13221b;--muted:#4a6858;--hi:#0b1610;--on-acc:#ffffff;
+  --cyan:#00708a;--cyan-rgb:0,112,138;--mag:#b0128f;--mag-rgb:176,18,143;--amber:#9a5b00;
+  --scan:rgba(0,40,20,.045);--vig:rgba(10,40,25,.1);--gauge-in:#fbfdfb;
+  color-scheme:light;
+}
+html.light .tw,html.light #boot{
+  --acc:var(--acc-d);--acc-rgb:var(--acc-d-rgb);
+  --text:#d6f5e6;--muted:#6f9f88;--hi:#ffffff;--on-acc:#020403;
+  --cyan:#00e5ff;--cyan-rgb:0,229,255;--mag:#ff2bd6;--mag-rgb:255,43,214;--amber:#ffb000;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:radial-gradient(1200px 600px at 70% -10%,rgba(var(--acc-rgb),.07),transparent 60%),var(--bg);color:var(--text);font-family:var(--mono);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+::selection{background:var(--acc);color:var(--on-acc)}
+img{max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+kbd{border:1px solid rgba(var(--acc-rgb),.4);padding:1px 6px;color:var(--acc);font-family:inherit}
 
-    <!-- CSS Skin File -->
-    <link href="css/skins/yellow.css" rel="stylesheet">
+/* ---------- background layers ---------- */
+#matrix{position:fixed;inset:0;z-index:0;opacity:.16;pointer-events:none;transition:opacity .6s}
+body.godmode #matrix{opacity:.55}
+.scanlines{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 2px,var(--scan) 2px 4px)}
+.scanlines::after{content:"";position:absolute;left:0;right:0;top:0;height:20%;background:linear-gradient(180deg,transparent,rgba(var(--acc-rgb),.07),transparent);transform:translateY(-100%);animation:sweep 8s linear infinite}
+@keyframes sweep{to{transform:translateY(600%)}}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,var(--vig))}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--acc);box-shadow:0 0 12px var(--acc);z-index:300}
 
-    <!-- Live Style Switcher - demo only -->
-    <link rel="alternate stylesheet" type="text/css" title="blue" href="css/skins/blue.css" />
-    <link rel="alternate stylesheet" type="text/css" title="green" href="css/skins/green.css" />
-    <link rel="alternate stylesheet" type="text/css" title="yellow" href="css/skins/yellow.css" />
-    <link rel="alternate stylesheet" type="text/css" title="blueviolet" href="css/skins/blueviolet.css" />
-    <link rel="alternate stylesheet" type="text/css" title="goldenrod" href="css/skins/goldenrod.css" />
-    <link rel="alternate stylesheet" type="text/css" title="magenta" href="css/skins/magenta.css" />
-    <link rel="alternate stylesheet" type="text/css" title="orange" href="css/skins/orange.css" />
-    <link rel="alternate stylesheet" type="text/css" title="purple" href="css/skins/purple.css" />
-    <link rel="alternate stylesheet" type="text/css" title="red" href="css/skins/red.css" />
-    <link rel="alternate stylesheet" type="text/css" title="yellowgreen" href="css/skins/yellowgreen.css" />
-    <link rel="stylesheet" type="text/css" href="css/styleswitcher.css" />
+/* ---------- custom cursor (only switched on by the script) ---------- */
+#cur,#ring{position:fixed;top:0;left:-100px;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);display:none}
+.has-cursor #cur,.has-cursor #ring{display:block}
+.has-cursor body,.has-cursor a,.has-cursor button,.has-cursor input,.has-cursor .tilt{cursor:none}
+#cur{width:6px;height:6px;background:var(--acc);border-radius:50%;box-shadow:0 0 10px var(--acc)}
+#ring{width:36px;height:36px;border:1px solid rgba(var(--acc-rgb),.7);border-radius:50%;transition:width .2s,height .2s,border-color .2s,background .2s}
+#ring::before,#ring::after{content:"";position:absolute;background:rgba(var(--acc-rgb),.6)}
+#ring::before{left:50%;top:-7px;width:1px;height:8px;transform:translateX(-50%);box-shadow:0 42px 0 rgba(var(--acc-rgb),.6)}
+#ring::after{top:50%;left:-7px;height:1px;width:8px;transform:translateY(-50%);box-shadow:42px 0 0 rgba(var(--acc-rgb),.6)}
+#ring.hov{width:58px;height:58px;border-color:var(--mag);background:rgba(var(--mag-rgb),.08)}
 
-    <!-- Modernizr JS File -->
-    <script src="js/modernizr.custom.js"></script>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9055502209907299"
-     crossorigin="anonymous"></script>
-    
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9055502209907299"
-     crossorigin="anonymous"></script>
-    
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-VXQGHZ8JGY"></script>
-        <script>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-         gtag('js', new Date());
-        gtag('config', 'G-VXQGHZ8JGY');
-      </script>
+/* ---------- boot screen (auto-hides after 9s even if scripts fail) ---------- */
+#boot{position:fixed;inset:0;z-index:10000;background:#020403;display:none;align-items:center;justify-content:center;transition:opacity .7s;cursor:pointer}
+.js #boot{display:flex;animation:bootfail .4s 9s forwards}
+.js.booted #boot{display:none}
+#boot.done{opacity:0;pointer-events:none}
+@keyframes bootfail{to{opacity:0;visibility:hidden}}
+#boot pre{width:min(720px,92vw);font-family:var(--mono);font-size:clamp(11px,1.6vw,14px);line-height:1.7;color:var(--acc);white-space:pre-wrap;text-shadow:0 0 6px rgba(var(--acc-rgb),.5)}
+#boot b{color:var(--hi);font-weight:400}#boot .w{color:var(--amber)}#boot .m{color:var(--muted)}
+#boot .skip{position:absolute;bottom:24px;right:28px;font-size:11px;letter-spacing:3px;color:var(--muted)}
 
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 5vw;background:linear-gradient(180deg,rgba(var(--bg-rgb),.95),rgba(var(--bg-rgb),.55));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(var(--acc-rgb),.14)}
+.logo{font-size:14px;color:var(--acc);letter-spacing:1px;white-space:nowrap}
+.logo b{color:var(--hi);font-weight:400}
+.blink{animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+nav ul{display:flex;gap:18px;list-style:none;margin-left:auto}
+nav ul a{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);transition:color .2s,text-shadow .2s;white-space:nowrap}
+nav ul a i{font-style:normal;color:var(--acc);opacity:.55;margin-right:5px}
+nav ul a:hover,nav ul a.active{color:var(--hi);text-shadow:0 0 10px var(--acc)}
+.nav-r{display:flex;align-items:center;gap:12px;flex:none}
+.mode{position:relative;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(var(--acc-rgb),.35);color:var(--acc);transition:border-color .2s,background-color .2s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.mode:hover{border-color:var(--acc);background-color:rgba(var(--acc-rgb),.08)}
+.mode svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mode .moon{display:none}
+.light .mode .sun{display:none}
+.light .mode .moon{display:block}
+.burger{display:none;width:34px;height:28px;flex-direction:column;justify-content:space-between;padding:4px 2px}
+.burger span{display:block;height:2px;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+
+/* ---------- hero ---------- */
+main{position:relative;z-index:2}
+.gl{animation:pg .22s steps(2,end) 1}
+@keyframes pg{0%{transform:none}25%{transform:translate(-4px,1px);filter:hue-rotate(-30deg)}50%{transform:translate(4px,-1px);filter:hue-rotate(30deg)}75%{transform:translate(-2px,0)}100%{transform:none;filter:none}}
+.hero{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:5vw;padding:130px 7vw 90px;overflow:hidden}
+.floor{position:absolute;left:-30%;right:-30%;bottom:-6vh;height:46vh;pointer-events:none;z-index:-1;
+  background:linear-gradient(rgba(var(--acc-rgb),.22) 2px,transparent 2px) 0 0/100% 46px repeat,linear-gradient(90deg,rgba(var(--acc-rgb),.22) 2px,transparent 2px) 0 0/46px 100% repeat;
+  transform:perspective(520px) rotateX(63deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 45%,#000);mask-image:linear-gradient(180deg,transparent 0,#000 45%,#000);
+  animation:floor 2.2s linear infinite}
+@keyframes floor{to{background-position:0 46px,0 0}}
+.hero-copy{position:relative}
+.tag{font-size:12px;letter-spacing:4px;color:var(--cyan);margin-bottom:22px;min-height:1.4em}
+.hero h1{font-family:var(--disp);font-weight:900;font-size:clamp(44px,7.2vw,98px);line-height:.95;color:var(--hi);letter-spacing:-1px;margin-bottom:18px}
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;overflow:hidden;clip-path:inset(0 0 100% 0);pointer-events:none}
+.glitch::before{color:var(--mag);text-shadow:-2px 0 var(--mag);animation:g1 3.6s infinite linear}
+.glitch::after{color:var(--cyan);text-shadow:2px 0 var(--cyan);animation:g2 4.1s infinite linear}
+@keyframes g1{0%,62%,100%{clip-path:inset(0 0 100% 0);transform:none}64%{clip-path:inset(12% 0 58% 0);transform:translate(-6px,0)}68%{clip-path:inset(70% 0 8% 0);transform:translate(5px,0)}72%{clip-path:inset(40% 0 42% 0);transform:translate(-3px,0)}76%{clip-path:inset(5% 0 80% 0);transform:translate(7px,0)}80%{clip-path:inset(55% 0 25% 0);transform:translate(-5px,0)}84%{clip-path:inset(25% 0 60% 0);transform:translate(4px,0)}88%{clip-path:inset(0 0 100% 0)}}
+@keyframes g2{0%,70%,100%{clip-path:inset(0 0 100% 0);transform:none}72%{clip-path:inset(65% 0 10% 0);transform:translate(6px,0)}75%{clip-path:inset(18% 0 70% 0);transform:translate(-6px,0)}78%{clip-path:inset(45% 0 35% 0);transform:translate(4px,0)}81%{clip-path:inset(8% 0 82% 0);transform:translate(-7px,0)}84%{clip-path:inset(72% 0 12% 0);transform:translate(5px,0)}87%{clip-path:inset(0 0 100% 0)}}
+.glitch:hover::before,.glitch:hover::after{animation-duration:.6s}
+.role{font-size:clamp(16px,2.1vw,22px);color:var(--acc);letter-spacing:1px;min-height:1.7em;margin-bottom:22px}
+.role::before{content:"> "}
+.role b{display:inline-block;width:.55em;height:1.05em;background:var(--acc);vertical-align:-2px;margin-left:4px;animation:blink 1s steps(2,start) infinite}
+.hero p{max-width:560px;color:var(--muted);font-size:15px;margin-bottom:34px}
+.hero p em{color:var(--text);font-style:normal}
+.btns{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border:1px solid var(--acc);color:var(--acc);font-size:12px;letter-spacing:3px;text-transform:uppercase;overflow:hidden;transition:color .25s;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.btn::before{content:"";position:absolute;inset:0;background:var(--acc);transform:translateX(-102%);transition:transform .3s;z-index:-1}
+.btn:hover{color:var(--on-acc)}
+.btn:hover::before{transform:none}
+.btn.ghost{border-color:rgba(var(--acc-rgb),.35);color:var(--muted)}
+.btn.ghost:hover{color:var(--on-acc)}
+.hud{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto;justify-self:center}
+.hud canvas{position:absolute;inset:0;width:100%;height:100%}
+.ring{position:absolute;border-radius:50%;pointer-events:none}
+.ring.a{inset:2%;border:1px dashed rgba(var(--acc-rgb),.35);animation:spin 50s linear infinite}
+.ring.b{inset:10%;border:1px solid rgba(var(--cyan-rgb),.12);border-top-color:var(--cyan);border-right-color:var(--cyan);animation:spin 9s linear infinite reverse}
+.ring.c{inset:-4%;border:1px solid transparent;border-top-color:rgba(var(--acc-rgb),.5);border-bottom-color:rgba(var(--acc-rgb),.5);animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hl{position:absolute;font-size:10px;letter-spacing:2px;color:var(--muted);background:rgba(var(--bg-rgb),.7);border:1px solid rgba(var(--acc-rgb),.22);padding:5px 9px;white-space:nowrap}
+.hl b{color:var(--acc);font-weight:400}
+.hl.tl{top:0;left:0}.hl.tr{top:0;right:0}.hl.bl{bottom:0;left:0}.hl.br{bottom:0;right:0}
+.ticker{position:relative;z-index:2;border-top:1px solid rgba(var(--acc-rgb),.18);border-bottom:1px solid rgba(var(--acc-rgb),.18);background:rgba(var(--bg-rgb),.7);overflow:hidden;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.ticker .track{display:inline-flex;white-space:nowrap;animation:tick 56s linear infinite;padding:12px 0}
+.ticker span{padding:0 26px}
+.ticker span::after{content:"◆";color:var(--acc);margin-left:52px;font-size:9px;vertical-align:1px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:110px 7vw}
+.sh{display:flex;align-items:center;gap:18px;margin-bottom:54px}
+.sh .ix{font-size:12px;letter-spacing:4px;color:var(--cyan)}
+.sh h2{font-family:var(--disp);font-size:clamp(24px,3.4vw,42px);font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--hi);white-space:nowrap}
+.sh .ln{flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--acc-rgb),.6),transparent)}
+/* scroll reveal — content shows anyway after 8s if scripts never start */
+.js .reveal{opacity:0}
+.js:not(.ready) .reveal{animation:failsafe .6s 8s forwards}
+@keyframes failsafe{to{opacity:1}}
+.js .reveal.in{opacity:1;animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.note{color:var(--muted);font-size:13px;margin-top:22px}
+
+/* cards */
+.card{--c:var(--acc);position:relative;display:block;padding:26px;border:1px solid rgba(var(--acc-rgb),.12);
+  background:linear-gradient(var(--c),var(--c)) 0 0/14px 1px,linear-gradient(var(--c),var(--c)) 0 0/1px 14px,linear-gradient(var(--c),var(--c)) 100% 0/14px 1px,linear-gradient(var(--c),var(--c)) 100% 0/1px 14px,linear-gradient(var(--c),var(--c)) 0 100%/14px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 14px,linear-gradient(var(--c),var(--c)) 100% 100%/14px 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px 14px,var(--panel);
+  background-repeat:no-repeat;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .3s,box-shadow .3s,transform .15s}
+.card:hover{border-color:rgba(var(--acc-rgb),.6);box-shadow:0 0 34px rgba(var(--acc-rgb),.14),inset 0 0 40px rgba(var(--acc-rgb),.03)}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.tilt::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(var(--acc-rgb),.16),transparent 55%)}
+.tilt:hover::after{opacity:1}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* "new" accent (AI / LLM) */
+.new{--c:var(--mag)}
+.new:hover{border-color:rgba(var(--mag-rgb),.6);box-shadow:0 0 34px rgba(var(--mag-rgb),.14),inset 0 0 40px rgba(var(--mag-rgb),.03)}
+.new.tilt::after{background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(var(--mag-rgb),.16),transparent 55%)}
+.nb{position:absolute;top:14px;right:14px;font-size:10px;letter-spacing:3px;color:var(--mag);border:1px solid rgba(var(--mag-rgb),.45);background:rgba(var(--mag-rgb),.06);padding:2px 8px}
+
+/* terminal windows */
+.tw{background:rgba(2,6,4,.9);color:var(--text);border:1px solid rgba(var(--acc-rgb),.25);box-shadow:0 0 50px rgba(var(--acc-rgb),.06);font-size:13.5px;line-height:1.75}
+.tw-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid rgba(var(--acc-rgb),.15);background:rgba(var(--acc-rgb),.05)}
+.tw-bar i{width:10px;height:10px;border-radius:50%;display:block}
+.tw-bar i:nth-child(1){background:#ff5f56}.tw-bar i:nth-child(2){background:#ffbd2e}.tw-bar i:nth-child(3){background:#27c93f}
+.tw-bar span{margin-left:auto;font-size:10px;letter-spacing:2px;color:var(--muted)}
+.tw-body{padding:18px 20px;min-height:300px;word-break:break-word}
+#about-term .tw-body{min-height:470px}
+.tw .p{color:var(--cyan)}.tw .c{color:var(--hi)}.tw .o{color:var(--text);white-space:pre-wrap;margin-bottom:6px}.tw .k{color:var(--amber)}.tw .m{color:var(--muted)}
+.cur-b{display:inline-block;width:8px;height:15px;background:var(--acc);vertical-align:-2px;animation:blink 1s steps(2,start) infinite}
+
+/* about */
+.about{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:start}
+.idcard{padding:0;overflow:hidden}
+.photo{position:relative;aspect-ratio:1;overflow:hidden;border-bottom:1px solid rgba(var(--acc-rgb),.2)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.35) contrast(1.08)}
+.photo::before{content:"";position:absolute;left:0;right:0;top:-35%;height:35%;background:linear-gradient(180deg,transparent,rgba(var(--acc-rgb),.28),transparent);animation:scan 3.2s linear infinite;z-index:2}
+@keyframes scan{to{top:110%}}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--acc-rgb),.12),rgba(var(--cyan-rgb),.1));mix-blend-mode:screen;pointer-events:none}
+.meta{padding:20px 22px;display:grid;gap:10px;font-size:12px}
+.meta div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(var(--acc-rgb),.14);padding-bottom:8px}
+.meta span{color:var(--muted);letter-spacing:2px}
+.meta b{color:var(--hi);font-weight:400;text-align:right}
+.meta b.ok{color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.stat{text-align:center;padding:22px 10px}
+.stat .n{font-family:var(--disp);font-size:clamp(28px,3.6vw,46px);font-weight:900;color:var(--hi);text-shadow:0 0 18px rgba(var(--acc-rgb),.45)}
+.stat .n i{font-style:normal;color:var(--acc)}
+.stat .l{font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:6px;text-transform:uppercase}
+
+/* timeline */
+.timeline{position:relative;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--acc),rgba(var(--acc-rgb),.08))}
+.tl-item{position:relative;margin-bottom:40px}
+.tl-item::before{content:"";position:absolute;left:-29px;top:6px;width:11px;height:11px;background:var(--bg);border:2px solid var(--acc);transform:rotate(45deg);box-shadow:0 0 12px var(--acc)}
+.when{font-size:12px;letter-spacing:2px;color:var(--cyan)}
+.when .op{font-style:normal;margin-left:12px;color:var(--mag);font-size:10px;letter-spacing:2px;border:1px solid rgba(var(--mag-rgb),.35);padding:2px 7px}
+.tl-item h3{font-family:var(--disp);font-size:18px;color:var(--hi);margin:8px 0 2px;letter-spacing:1px}
+.tl-item .org{color:var(--acc);font-size:14px}
+.tl-item p{color:var(--muted);margin-top:8px;max-width:720px;font-size:14px}
+
+/* skill wall */
+.skw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sk{text-align:center;padding:30px 18px 26px}
+.g{--p:var(--v);position:relative;width:132px;height:132px;margin:0 auto 20px;border-radius:50%;background:conic-gradient(var(--gc,var(--acc)) calc(var(--p)*1%),rgba(var(--acc-rgb),.1) 0);filter:drop-shadow(0 0 8px rgba(var(--acc-rgb),.35))}
+.g::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--gauge-in);box-shadow:inset 0 0 22px rgba(var(--acc-rgb),.1)}
+.g::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px dashed rgba(var(--acc-rgb),.28);animation:spin 26s linear infinite}
+.pv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:28px;color:var(--hi)}
+.pv b{font-weight:900}
+.pv i{font-style:normal;font-size:15px;color:var(--acc);margin:6px 0 0 2px}
+.sk h3{font-family:var(--disp);font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--hi);line-height:1.4;margin-bottom:6px}
+.sk p{font-size:12px;color:var(--muted);letter-spacing:1px}
+.sk.new{--gc:var(--mag)}
+.sk.new .g{filter:drop-shadow(0 0 10px rgba(var(--mag-rgb),.45))}
+.sk.new .pv i{color:var(--mag)}
+
+/* arsenal */
+.mod h3{font-family:var(--disp);font-size:14px;letter-spacing:2px;color:var(--hi);margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.mod h3::before{content:"";width:8px;height:8px;background:var(--acc);box-shadow:0 0 10px var(--acc);transform:rotate(45deg);flex:none}
+.mod .d{font-size:12px;color:var(--muted);margin-bottom:14px;letter-spacing:1px}
+.mod.wide{grid-column:1/-1}
+.mod.new h3::before{background:var(--mag);box-shadow:0 0 10px var(--mag)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:11px;padding:4px 9px;border:1px solid rgba(var(--acc-rgb),.25);color:var(--text);background:rgba(var(--acc-rgb),.04);transition:border-color .2s}
+.card:hover .tags span{border-color:rgba(var(--acc-rgb),.55)}
+.mod.new .tags span{border-color:rgba(var(--mag-rgb),.28);background:rgba(var(--mag-rgb),.04)}
+.card.new:hover .tags span{border-color:rgba(var(--mag-rgb),.6)}
+.radar{width:56px;height:56px;flex:none;border-radius:50%;border:1px solid rgba(var(--acc-rgb),.35);position:relative;overflow:hidden;background:radial-gradient(circle,transparent 30%,rgba(var(--acc-rgb),.12) 31%,transparent 33%,transparent 62%,rgba(var(--acc-rgb),.12) 63%,transparent 65%)}
+.radar::before{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(var(--acc-rgb),.55),transparent 75deg);animation:spin 2.6s linear infinite}
+
+/* cve / projects / posts */
+.cve{padding:20px 22px;font-size:12px}
+.cve .id{font-family:var(--disp);font-size:15px;letter-spacing:1px;color:var(--hi);margin-bottom:8px}
+.cve .t{color:var(--muted);letter-spacing:2px;font-size:10px;text-transform:uppercase}
+.cve .hex{margin-top:14px;color:rgba(var(--acc-rgb),.45);font-size:10px;letter-spacing:1px;word-break:break-all;line-height:1.5}
+.cve:hover .id{color:var(--acc);text-shadow:0 0 12px rgba(var(--acc-rgb),.6)}
+.proj .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.proj .ico{color:var(--acc);font-size:16px;text-shadow:0 0 10px rgba(var(--acc-rgb),.6)}
+.proj .lang{font-size:10px;letter-spacing:2px;color:var(--cyan);border:1px solid rgba(var(--cyan-rgb),.3);padding:3px 8px}
+.post .tags{margin-bottom:14px}
+.proj h3,.post h3{font-family:var(--disp);font-size:15px;letter-spacing:1px;color:var(--hi);margin-bottom:8px}
+.proj p,.post p{font-size:13px;color:var(--muted);margin-bottom:16px;min-height:3.4em}
+.go{font-size:11px;letter-spacing:3px;color:var(--acc)}
+.go::after{content:" →";transition:margin .2s}
+.card:hover .go::after{margin-left:6px}
+
+/* contact */
+.contact-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:start}
+.nmap .tw-body{min-height:0;padding:14px 8px;font-size:13px}
+.nmap .row,.nmap .head{display:grid;grid-template-columns:90px 80px 110px 1fr;gap:12px;padding:10px 12px;border-bottom:1px solid rgba(var(--acc-rgb),.1);align-items:center}
+.nmap .head{color:var(--muted);letter-spacing:2px;font-size:10px;text-transform:uppercase}
+.nmap .row{color:var(--text);transition:background .2s,transform .2s}
+.nmap a.row:hover{background:rgba(var(--acc-rgb),.06);transform:translateX(6px)}
+.nmap .st{color:var(--acc)}
+.nmap .tg{color:var(--muted);word-break:break-all}.nmap .row:hover .tg{color:var(--hi)}
+.nmap .m{padding:0 12px 8px;font-size:12px}
+.cta h3{font-family:var(--disp);font-size:clamp(22px,2.6vw,34px);color:var(--hi);line-height:1.15;margin-bottom:14px}
+.cta p{color:var(--muted);font-size:14px;margin-bottom:22px}
+
+footer{position:relative;z-index:2;border-top:1px solid rgba(var(--acc-rgb),.14);padding:28px 7vw;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:11px;letter-spacing:2px;color:var(--muted);background:rgba(var(--bg-rgb),.8)}
+footer a{color:var(--muted)}footer a:hover{color:var(--acc)}
+
+/* ---------- hidden terminal ---------- */
+#term{position:fixed;inset:0;z-index:5000;background:rgba(2,4,3,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+#term.open{display:flex}
+#term .tw{width:min(900px,100%);height:min(640px,92vh);display:flex;flex-direction:column}
+#term .tw-body{flex:1;overflow:auto;min-height:0}
+#term .tw-body div{white-space:pre-wrap}
+#term .in{display:flex;gap:6px;align-items:center;padding:12px 20px;border-top:1px solid rgba(var(--acc-rgb),.15)}
+#term input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--hi);font:inherit;font-size:14px;margin-left:6px}
+#term .ban{color:var(--acc);text-shadow:0 0 8px rgba(var(--acc-rgb),.5);font-size:11px;line-height:1.25;margin-bottom:10px}
+#term .tw-body a{text-decoration:underline}
+
+/* ---------- light-mode polish (glows look muddy on light backgrounds) ---------- */
+html.light .tw{background:rgba(4,10,7,.96)}
+html.light #progress,html.light #cur,html.light .burger span,html.light .tl-item::before,html.light .mod h3::before{box-shadow:none}
+html.light nav ul a:hover,html.light nav ul a.active,html.light .stat .n,html.light .cve:hover .id,html.light .proj .ico{text-shadow:none}
+html.light .g,html.light .sk.new .g{filter:none}
+html.light .card:hover{box-shadow:0 12px 30px rgba(var(--acc-rgb),.12)}
+html.light .new:hover{box-shadow:0 12px 30px rgba(var(--mag-rgb),.12)}
+
+/* circular reveal when switching mode (browsers without support just switch instantly) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* ---------- responsive ---------- */
+@media (max-width:1360px){nav ul a i{display:none}}
+@media (max-width:1140px){
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;margin:0;background:rgba(var(--bg-rgb),.97);border-bottom:1px solid rgba(var(--acc-rgb),.2);max-height:calc(100vh - 60px);overflow-y:auto}
+  nav.open ul{display:flex}
+  nav ul li a{display:block;padding:14px 5vw;border-top:1px solid rgba(var(--acc-rgb),.08)}
+  nav ul a i{display:inline}
+  .burger{display:flex}
+}
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;padding-top:110px}
+  .hud{width:min(100%,360px)}
+  .about,.contact-wrap{grid-template-columns:1fr}
+  .idcard{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+  .idcard .photo{aspect-ratio:auto;border-bottom:0;border-right:1px solid rgba(var(--acc-rgb),.2)}
+  .idcard .photo img{position:absolute;inset:0}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  section{padding:80px 6vw}
+  .g3,.g4{grid-template-columns:1fr}
+  .skw{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .skw .sk:last-child:nth-child(odd){grid-column:1/-1}
+  .sk{padding:24px 12px 20px}
+  .g{width:108px;height:108px}
+  .pv{font-size:23px}
+  .sk h3{font-size:11px;letter-spacing:1px}
+  .idcard{display:block}
+  .idcard .photo{aspect-ratio:1;border-right:0;border-bottom:1px solid rgba(var(--acc-rgb),.2)}
+  .idcard .photo img{position:static}
+  .nmap .row,.nmap .head{grid-template-columns:72px 70px 1fr}
+  .nmap .tg{display:none}
+  .sh h2{white-space:normal}
+  .hl.tr,.hl.bl{display:none}
+  .when .op{display:inline-block;margin:6px 0 0}
+}
+@media (max-width:420px){
+  nav{gap:12px}
+  .logo{font-size:13px}
+  .logo .lp{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .js .reveal{opacity:1}
+}
+</style>
 </head>
+<body>
 
-<body class="home">
-    <!-- Live Style Switcher Starts - demo only -->
-<div id="switcher" class="">
-    <div class="content-switcher">
-        <h4>STYLE SWITCHER</h4>
-        <ul>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('purple');" title="purple" class="color"><img src="img/styleswitcher/purple.png" alt="purple"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('red');" title="red" class="color"><img src="img/styleswitcher/red.png" alt="red"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('blueviolet');" title="blueviolet" class="color"><img src="img/styleswitcher/blueviolet.png" alt="blueviolet"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('blue');" title="blue" class="color"><img src="img/styleswitcher/blue.png" alt="blue"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('goldenrod');" title="goldenrod" class="color"><img src="img/styleswitcher/goldenrod.png" alt="goldenrod"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('magenta');" title="magenta" class="color"><img src="img/styleswitcher/magenta.png" alt="magenta"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('yellowgreen');" title="yellowgreen" class="color"><img src="img/styleswitcher/yellowgreen.png" alt="yellowgreen"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('orange');" title="orange" class="color"><img src="img/styleswitcher/orange.png" alt="orange"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('green');" title="green" class="color"><img src="img/styleswitcher/green.png" alt="green"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('yellow');" title="yellow" class="color"><img src="img/styleswitcher/yellow.png" alt="yellow"/></a>
-            </li>
-        </ul>
-           <div id="hideSwitcher">&times;</div>
+<div id="boot" aria-hidden="true"><pre id="boot-log"></pre><div class="skip">CLICK / ANY KEY TO SKIP</div></div>
+
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div>
+
+<nav id="nav" aria-label="Main">
+  <a class="logo" href="#home"><span class="lp">root@</span><b>akashpatil.me</b>:~# <span class="blink">_</span></a>
+  <ul>
+    <li><a href="#about"><i>01</i>About</a></li>
+    <li><a href="#experience"><i>02</i>Ops Log</a></li>
+    <li><a href="#skills"><i>03</i>Skills</a></li>
+    <li><a href="#arsenal"><i>04</i>Arsenal</a></li>
+    <li><a href="#cves"><i>05</i>CVEs</a></li>
+    <li><a href="#projects"><i>06</i>Projects</a></li>
+    <li><a href="#intel"><i>07</i>Intel</a></li>
+    <li><a href="#contact"><i>08</i>Contact</a></li>
+    <li><a href="#" class="open-term" title="open terminal ( ` )">[ &gt;_ ]</a></li>
+  </ul>
+  <div class="nav-r">
+    <button class="mode" type="button" aria-label="Switch to light mode" title="Light mode">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<header id="home" class="hero">
+  <div class="floor" aria-hidden="true"></div>
+  <div class="hero-copy" data-depth="14">
+    <div class="tag reveal" id="tag" data-text="// RED TEAM — BUG BOUNTY — SECURITY RESEARCH">// RED TEAM — BUG BOUNTY — SECURITY RESEARCH</div>
+    <h1 class="reveal" style="--d:.1s"><span class="glitch" data-text="AKASH">AKASH</span><br><span class="glitch" data-text="PATIL">PATIL</span></h1>
+    <div class="role reveal" style="--d:.2s"><span id="role">Red Team Operator</span><b></b></div>
+    <p class="reveal" style="--d:.3s">Cyber Security Risk Manager <em>(Red Team)</em> at <em>HDFC Bank</em>. Independent researcher on <em>Synack</em>, <em>HackerOne</em>, <em>YesWeHack</em> &amp; <em>Bugcrowd</em>. I break web apps, APIs, mobile apps, thick clients, infrastructure and <em>AI/LLM systems</em> — before someone with worse intentions does.</p>
+    <div class="btns reveal" style="--d:.4s">
+      <a class="btn" href="#contact">Initiate contact</a>
+      <a class="btn ghost" href="#experience">View ops log</a>
+      <a class="btn ghost open-term" href="#">&gt;_ terminal</a>
     </div>
-</div>
-<div id="showSwitcher" class="styleSecondColor"><i class="fa fa-cog fa-spin"></i></div>
-<!-- Live Style Switcher Ends - demo only -->
-<!-- Header Starts -->
-<header class="header" id="navbar-collapse-toggle">
-    <!-- Fixed Navigation Starts -->
-    <ul class="icon-menu d-none d-lg-block revealator-slideup revealator-once revealator-delay1">
-        <li class="icon-box active">
-            <i class="fa fa-home"></i>
-            <a href="index.html">
-                <h2>Home</h2>
-            </a>
-        </li>
-        <li class="icon-box">
-            <i class="fa fa-user"></i>
-            <a href="about.html">
-                <h2>About</h2>
-            </a>
-        </li>
-        <li class="icon-box">
-            <i class="fa fa-briefcase"></i>
-            <a href="portfolio.html">
-                <h2>Portfolio</h2>
-            </a>
-        </li>
-        <li class="icon-box">
-            <i class="fa fa-envelope-open"></i>
-            <a href="contact.html">
-                <h2>Contact</h2>
-            </a>
-        </li>
-        <li class="icon-box">
-            <i class="fa fa-comments"></i>
-            <a href="blog.html">
-                <h2>Blog</h2>
-            </a>
-        </li>
-    </ul>
-    <!-- Fixed Navigation Ends -->
-    <!-- Mobile Menu Starts -->
-    <nav role="navigation" class="d-block d-lg-none">
-        <div id="menuToggle">
-            <input type="checkbox" />
-            <span></span>
-            <span></span>
-            <span></span>
-            <ul class="list-unstyled" id="menu">
-                <li class="active"><a href="index.html"><i class="fa fa-home"></i><span>Home</span></a></li>
-                <li><a href="about.html"><i class="fa fa-user"></i><span>About</span></a></li>
-                <li><a href="portfolio.html"><i class="fa fa-folder-open"></i><span>Portfolio</span></a></li>
-                <li><a href="contact.html"><i class="fa fa-envelope-open"></i><span>Contact</span></a></li>
-                <li><a href="blog.html"><i class="fa fa-comments"></i><span>Blog</span></a></li>
-            </ul>
-        </div>
-    </nav>
-    <!-- Mobile Menu Ends -->
+  </div>
+  <div class="hud reveal" style="--d:.25s" data-depth="-22">
+    <div class="ring c"></div><div class="ring a"></div><div class="ring b"></div>
+    <canvas id="globe" aria-hidden="true"></canvas>
+    <div class="hl tl">TARGET <b>GLOBAL</b></div>
+    <div class="hl tr">LAT <b>19.0760</b> LNG <b>72.8777</b></div>
+    <div class="hl bl">STATUS <b>ENGAGED</b></div>
+    <div class="hl br" id="clock">--:--:-- IST</div>
+  </div>
 </header>
-<!-- Header Ends -->
-<!-- Main Content Starts -->
-<section class="container-fluid main-container container-home p-0 revealator-slideup revealator-once revealator-delay1">
-    <div class="color-block d-none d-lg-block"></div>
-    <div class="row home-details-container align-items-center">
-        <div class="col-lg-4 bg position-fixed d-none d-lg-block"></div>
-        <div class="col-12 col-lg-8 offset-lg-4 home-details text-left text-sm-center text-lg-left">
-            <div>
-                <img src="img/2.jpg" class="img-fluid main-img-mobile d-none d-sm-block d-lg-none" alt="my picture" />
-                <h6 class="text-uppercase open-sans-font mb-0 d-block d-sm-none d-lg-block">hi there !</h6>
-                <h1 class="text-uppercase poppins-font"><span>I'm</span> Akash Patil</h1>
-                <p class="open-sans-font">I’m a Cyber Security Researcher & Bug Bounty Hunter from Mumbai, India. I have worked as an independent security researcher <b>@Synack</b> , <b>@hackerone</b> & <b>@YesWeHack</b> helping several companies secure their Web Applications as well as Mobile, API, Thick Clients, Infrastructures, etc<br>Currently working as an CS Risk Manager (Red Team) at HDFC Bank Pvt Ltd</p>
-                <a href="about.html" class="btn btn-about">more about me</a>
-            </div>
-        </div>
+
+<div class="ticker" aria-hidden="true"><div class="track">
+  <span>HDFC Bank · Red Team</span><span>Synack Red Team</span><span>HackerOne</span><span>YesWeHack</span><span>Bugcrowd</span><span>AI / LLM Security</span><span>8 × CVE</span><span>55 × Hall of Fame</span><span>Mumbai, IN</span><span>Web · API · Mobile · Thick Client · Infra</span>
+  <span>HDFC Bank · Red Team</span><span>Synack Red Team</span><span>HackerOne</span><span>YesWeHack</span><span>Bugcrowd</span><span>AI / LLM Security</span><span>8 × CVE</span><span>55 × Hall of Fame</span><span>Mumbai, IN</span><span>Web · API · Mobile · Thick Client · Infra</span>
+</div></div>
+
+<!-- ================= 01 ABOUT ================= -->
+<section id="about">
+  <div class="sh reveal"><span class="ix">// 01</span><h2 class="scr">Who am I</h2><span class="ln"></span></div>
+  <div class="about">
+    <div class="tw reveal" id="about-term">
+      <div class="tw-bar"><i></i><i></i><i></i><span>akash@redteam: ~ — bash</span></div>
+      <div class="tw-body">
+        <div><span class="p">akash@redteam</span><span class="m">:~$</span> <span class="c">whoami</span></div>
+        <div class="o">Akash "Sky" Patil — Cyber Security Risk Manager (Red Team) @ HDFC Bank, Mumbai</div>
+        <div><span class="p">akash@redteam</span><span class="m">:~$</span> <span class="c">cat about.txt</span></div>
+        <div class="o">Offensive security specialist with 6+ years of professional experience breaking web apps, APIs, mobile apps, thick clients and infrastructure — and now AI/LLM systems. Leading red team operations at one of India's largest banks, and hunting bugs independently since 2016: 500+ reports, 55 halls of fame, 8 CVEs.</div>
+        <div><span class="p">akash@redteam</span><span class="m">:~$</span> <span class="c">cat status.txt</span></div>
+        <div class="o"><span class="k">OPEN</span> to selective freelance: Red Teaming · VAPT · AI/LLM security · specialized assessments</div>
+      </div>
     </div>
+    <div class="card tilt idcard reveal" style="--d:.15s">
+      <div class="photo"><img src="img/2.jpg" alt="Akash Patil" loading="lazy"></div>
+      <div class="meta">
+        <div><span>NAME</span><b>Akash Patil</b></div>
+        <div><span>ALIAS</span><b>Sky Patil</b></div>
+        <div><span>ROLE</span><b>Risk Manager — Red Team</b></div>
+        <div><span>ORG</span><b>HDFC Bank</b></div>
+        <div><span>BASE</span><b>Mumbai, IN</b></div>
+        <div><span>LANGS</span><b>EN · RU · HI · MR</b></div>
+        <div><span>EDU</span><b>B.Sc. IT, Mumbai University</b></div>
+        <div><span>STATUS</span><b class="ok">OPEN TO FREELANCE</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="stats stagger">
+    <div class="card stat reveal"><div class="n" data-count="6" data-suffix="+">06<i>+</i></div><div class="l">Years in offsec</div></div>
+    <div class="card stat reveal"><div class="n" data-count="500" data-suffix="+">500<i>+</i></div><div class="l">Reports sent</div></div>
+    <div class="card stat reveal"><div class="n" data-count="55" data-suffix="">55</div><div class="l">Halls of fame</div></div>
+    <div class="card stat reveal"><div class="n" data-count="8" data-suffix="">08</div><div class="l">CVEs published</div></div>
+  </div>
 </section>
-<!-- Main Content Ends -->
 
-<!-- Template JS Files -->
-<script src="js/jquery-3.5.0.min.js"></script>
-<script src="js/styleswitcher.js"></script>
-<script src="js/preloader.min.js"></script>
-<script src="js/fm.revealator.jquery.min.js"></script>
-<script src="js/imagesloaded.pkgd.min.js"></script>
-<script src="js/masonry.pkgd.min.js"></script>
-<script src="js/classie.js"></script>
-<script src="js/cbpGridGallery.js"></script>
-<script src="js/jquery.hoverdir.js"></script>
-<script src="js/popper.min.js"></script>
-<script src="js/bootstrap.js"></script>
-<script src="js/custom.js"></script>
+<!-- ================= 02 EXPERIENCE ================= -->
+<section id="experience">
+  <div class="sh reveal"><span class="ix">// 02</span><h2 class="scr">Ops Log</h2><span class="ln"></span></div>
+  <div class="timeline stagger">
+    <div class="tl-item reveal">
+      <span class="when">MAY 2025 — PRESENT <em class="op">OP-06 · ACTIVE</em></span>
+      <h3>Cyber Security Risk Manager — Red Team</h3>
+      <div class="org">HDFC Bank · Mumbai</div>
+      <p>Leading advanced red team operations — adversary emulation and undetectable attack scenarios across applications, networks and systems. Running red team infrastructure, building automated attack and reporting tooling, and working with the blue team to sharpen detection and response.</p>
+    </div>
+    <div class="tl-item reveal">
+      <span class="when">DEC 2022 — MAY 2025 <em class="op">OP-05</em></span>
+      <h3>Associate Team Lead — Cyber Security</h3>
+      <div class="org">Security Brigade Pvt Ltd</div>
+      <p>Trained and led a team of consultants across web and mobile app testing, vulnerability assessments, source code and configuration reviews, cloud, API and Docker/Jenkins security. Ran red teaming, spear-phishing simulations, Wi-Fi PT and incident response, and acted as SPOC for major customers.</p>
+    </div>
+    <div class="tl-item reveal">
+      <span class="when">NOV 2022 — MAY 2025 <em class="op">OP-04</em></span>
+      <h3>Synack Red Teamer</h3>
+      <div class="org">Synack Red Team</div>
+      <p>Vetted researcher on the Synack Red Team, hunting vulnerabilities for enterprise and government clients worldwide.</p>
+    </div>
+    <div class="tl-item reveal">
+      <span class="when">FEB 2021 — DEC 2022 <em class="op">OP-03</em></span>
+      <h3>Information Security Consultant</h3>
+      <div class="org">qSEAp Infotech Pvt Ltd</div>
+      <p>Application audits and VAPT across network devices, operating systems, databases and applications — manual and automated testing, source code review and remediation guidance.</p>
+    </div>
+    <div class="tl-item reveal">
+      <span class="when">MAY 2020 — JUL 2020 <em class="op">OP-02</em></span>
+      <h3>Penetration Tester (Intern)</h3>
+      <div class="org">Hack-X Security</div>
+      <p>First professional engagement — IT risk assessment and security testing. Where the offensive foundation was built.</p>
+    </div>
+    <div class="tl-item reveal">
+      <span class="when">MAY 2016 — PRESENT <em class="op">OP-01 · ONGOING</em></span>
+      <h3>Independent Security Researcher</h3>
+      <div class="org">HackerOne · YesWeHack · Bugcrowd · VDPs</div>
+      <p>Finding and reporting vulnerabilities across web apps, mobile apps and APIs, from critical to low — 8 published CVEs along the way.</p>
+    </div>
+    <div class="tl-item reveal">
+      <span class="when">2020 <em class="op">EDU</em></span>
+      <h3>B.Sc. IT (Information Technology)</h3>
+      <div class="org">Mumbai University</div>
+      <p>S. M. Shetty College of Science, Commerce &amp; Management Studies, Powai.</p>
+    </div>
+  </div>
+</section>
 
+<!-- ================= 03 SKILL WALL ================= -->
+<!-- To change a rating, edit BOTH numbers on that line: --v:90 and <b>90</b> -->
+<section id="skills">
+  <div class="sh reveal"><span class="ix">// 03</span><h2 class="scr">Skill Wall</h2><span class="ln"></span></div>
+  <div class="skw stagger">
+    <div class="card tilt sk reveal"><div class="g" style="--v:90"><span class="pv"><b>90</b><i>%</i></span></div><h3>Web Application Security</h3><p>OWASP · auth · business logic</p></div>
+    <div class="card tilt sk reveal"><div class="g" style="--v:89"><span class="pv"><b>89</b><i>%</i></span></div><h3>Thick Client &amp; API Security</h3><p>REST · GraphQL · desktop binaries</p></div>
+    <div class="card tilt sk reveal"><div class="g" style="--v:75"><span class="pv"><b>75</b><i>%</i></span></div><h3>Mobile Application Security</h3><p>Android · iOS · runtime hooking</p></div>
+    <div class="card tilt sk reveal"><div class="g" style="--v:95"><span class="pv"><b>95</b><i>%</i></span></div><h3>Bug Bounty Hunting</h3><p>HackerOne · YesWeHack · Bugcrowd · VDPs</p></div>
+    <div class="card tilt sk reveal"><div class="g" style="--v:60"><span class="pv"><b>60</b><i>%</i></span></div><h3>Red Teaming</h3><p>adversary emulation · initial access</p></div>
+    <div class="card tilt sk reveal"><div class="g" style="--v:85"><span class="pv"><b>85</b><i>%</i></span></div><h3>Configuration Reviews</h3><p>servers · network devices · cloud</p></div>
+    <div class="card tilt sk reveal"><div class="g" style="--v:65"><span class="pv"><b>65</b><i>%</i></span></div><h3>ASP / Data Localization (SAR) Auditing</h3><p>compliance audits</p></div>
+    <div class="card tilt sk reveal"><div class="g" style="--v:87"><span class="pv"><b>87</b><i>%</i></span></div><h3>Compromise Breach Assessment</h3><p>threat hunting · IOC sweeps</p></div>
+    <div class="card tilt sk new reveal"><span class="nb">NEW</span><div class="g" style="--v:70"><span class="pv"><b>70</b><i>%</i></span></div><h3>AI / LLM Security Testing</h3><p>prompt injection · jailbreaks · RAG · AI agents</p></div>
+  </div>
+  <p class="note reveal">New: AI / LLM security testing — prompt injection, jailbreaks, RAG poisoning and agent abuse, mapped to the OWASP Top 10 for LLM Applications.</p>
+</section>
+
+<!-- ================= 04 ARSENAL ================= -->
+<section id="arsenal">
+  <div class="sh reveal"><span class="ix">// 04</span><h2 class="scr">Arsenal</h2><span class="ln"></span><div class="radar" aria-hidden="true"></div></div>
+  <div class="grid g3 stagger">
+    <div class="card tilt mod reveal"><h3>Recon &amp; OSINT</h3><div class="d">know the target before it knows you</div><div class="tags"><span>Subdomain enum</span><span>Nmap</span><span>Amass</span><span>Shodan</span><span>Cloud asset discovery</span><span>Custom tooling</span></div></div>
+    <div class="card tilt mod reveal"><h3>Web &amp; API</h3><div class="d">where most of the bounties live</div><div class="tags"><span>Burp Suite</span><span>OWASP Top 10</span><span>Auth / AuthZ flaws</span><span>SSRF · IDOR · Injection</span><span>Business logic</span><span>REST / GraphQL</span></div></div>
+    <div class="card tilt mod reveal"><h3>Mobile &amp; Thick Client</h3><div class="d">android · ios · desktop binaries</div><div class="tags"><span>Frida</span><span>MobSF</span><span>Root / jailbreak bypass</span><span>DLL hijacking</span><span>Reverse engineering</span></div></div>
+    <div class="card tilt mod reveal"><h3>Infra &amp; Active Directory</h3><div class="d">internal networks, domain takeovers</div><div class="tags"><span>AD attack paths</span><span>Privilege escalation</span><span>Lateral movement</span><span>Kerberos abuse</span><span>Network pentesting</span></div></div>
+    <div class="card tilt mod reveal"><h3>Red Team Ops</h3><div class="d">think like the adversary</div><div class="tags"><span>Adversary emulation</span><span>MITRE ATT&amp;CK</span><span>Initial access</span><span>C2 infrastructure</span><span>Phishing simulation</span><span>Detection evasion</span></div></div>
+    <div class="card tilt mod reveal"><h3>Cloud</h3><div class="d">misconfigs are the new perimeter</div><div class="tags"><span>AWS enumeration</span><span>IAM abuse</span><span>Multi-account recon</span><span>Storage exposure</span><span>Config review</span></div></div>
+    <div class="card tilt mod wide new reveal"><span class="nb">NEW</span><h3>AI / LLM Security</h3><div class="d">the newest attack surface: models, RAG pipelines and AI agents</div><div class="tags"><span>OWASP LLM Top 10</span><span>MITRE ATLAS</span><span>Prompt injection — direct &amp; indirect</span><span>Jailbreak / guardrail bypass</span><span>System prompt leakage</span><span>Sensitive data disclosure</span><span>RAG &amp; vector store poisoning</span><span>Agent &amp; tool-call abuse</span><span>Improper output handling</span><span>Excessive agency</span></div></div>
+  </div>
+</section>
+
+<!-- ================= 05 CVEs ================= -->
+<section id="cves">
+  <div class="sh reveal"><span class="ix">// 05</span><h2 class="scr">CVE Wall</h2><span class="ln"></span></div>
+  <div class="grid g4 stagger">
+    <a class="card tilt cve reveal" href="https://nvd.nist.gov/vuln/detail/CVE-2021-24444" target="_blank" rel="noopener"><div class="id scr">CVE-2021-24444</div><div class="t">WordPress plugin</div><div class="hex" data-hex></div></a>
+    <a class="card tilt cve reveal" href="https://nvd.nist.gov/vuln/detail/CVE-2021-24445" target="_blank" rel="noopener"><div class="id scr">CVE-2021-24445</div><div class="t">WordPress plugin</div><div class="hex" data-hex></div></a>
+    <a class="card tilt cve reveal" href="https://nvd.nist.gov/vuln/detail/CVE-2021-24448" target="_blank" rel="noopener"><div class="id scr">CVE-2021-24448</div><div class="t">WordPress plugin</div><div class="hex" data-hex></div></a>
+    <a class="card tilt cve reveal" href="https://nvd.nist.gov/vuln/detail/CVE-2021-24485" target="_blank" rel="noopener"><div class="id scr">CVE-2021-24485</div><div class="t">WordPress plugin</div><div class="hex" data-hex></div></a>
+    <a class="card tilt cve reveal" href="https://nvd.nist.gov/vuln/detail/CVE-2021-24487" target="_blank" rel="noopener"><div class="id scr">CVE-2021-24487</div><div class="t">WordPress plugin</div><div class="hex" data-hex></div></a>
+    <a class="card tilt cve reveal" href="https://nvd.nist.gov/vuln/detail/CVE-2021-24899" target="_blank" rel="noopener"><div class="id scr">CVE-2021-24899</div><div class="t">WordPress plugin</div><div class="hex" data-hex></div></a>
+    <a class="card tilt cve reveal" href="https://nvd.nist.gov/vuln/detail/CVE-2022-0418" target="_blank" rel="noopener"><div class="id scr">CVE-2022-0418</div><div class="t">WordPress plugin</div><div class="hex" data-hex></div></a>
+    <a class="card tilt cve reveal" href="https://nvd.nist.gov/vuln/detail/CVE-2022-1046" target="_blank" rel="noopener"><div class="id scr">CVE-2022-1046</div><div class="t">WordPress plugin</div><div class="hex" data-hex></div></a>
+  </div>
+  <p class="note reveal">All eight found through responsible disclosure. Click any card for the public advisory.</p>
+</section>
+
+<!-- ================= 06 PROJECTS ================= -->
+<section id="projects">
+  <div class="sh reveal"><span class="ix">// 06</span><h2 class="scr">Projects</h2><span class="ln"></span></div>
+  <div class="grid g3 stagger">
+    <a class="card tilt proj reveal" href="https://github.com/akashrpatil/pentest-enum-toolkit" target="_blank" rel="noopener">
+      <div class="top"><span class="ico">&lt;/&gt;</span><span class="lang">SHELL</span></div>
+      <h3>pentest-enum-toolkit</h3>
+      <p>Network, cloud and infrastructure enumeration scripts for security assessments, red teaming and automation — including multi-account AWS recon.</p>
+      <span class="go">OPEN REPO</span>
+    </a>
+    <a class="card tilt proj reveal" href="https://github.com/akashrpatil/DLL-Hijacking-Sample-DLL" target="_blank" rel="noopener">
+      <div class="top"><span class="ico">&lt;/&gt;</span><span class="lang">C / DLL</span></div>
+      <h3>DLL-Hijacking-Sample-DLL</h3>
+      <p>A sample DLL for validating DLL hijacking vulnerabilities — pops calc on load. Drop it, run the target, confirm the hijack path.</p>
+      <span class="go">OPEN REPO</span>
+    </a>
+    <a class="card tilt proj reveal" href="https://github.com/akashrpatil" target="_blank" rel="noopener">
+      <div class="top"><span class="ico">&lt;/&gt;</span><span class="lang">60+ REPOS</span></div>
+      <h3>github.com/akashrpatil</h3>
+      <p>The rest of the arsenal — tooling, notes and experiments from years of bug bounty and red team work.</p>
+      <span class="go">ALL PROJECTS</span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= 07 INTEL / BLOG ================= -->
+<section id="intel">
+  <div class="sh reveal"><span class="ix">// 07</span><h2 class="scr">Intel</h2><span class="ln"></span></div>
+  <div class="grid g3 stagger">
+    <a class="card tilt post reveal" href="what-is-red-teaming.html"><div class="tags"><span>#redteam</span><span>#adversary-emulation</span></div><h3>What is Red Teaming?</h3><p>Pentest vs. red team, how real engagements are run, and why it matters.</p><span class="go">READ BRIEF</span></a>
+    <a class="card tilt post reveal" href="log4j-guide-book.html"><div class="tags"><span>#log4shell</span><span>#CVE-2021-44228</span></div><h3>Log4j Guide Book</h3><p>A practical walkthrough of Log4Shell — detection, exploitation mechanics and defence.</p><span class="go">READ BRIEF</span></a>
+    <a class="card tilt post reveal" href="bug-bounty-notes.html"><div class="tags"><span>#bugbounty</span><span>#notes</span></div><h3>Bug Bounty Notes</h3><p>Field notes, checklists and methodology from hunting on Synack, HackerOne, YesWeHack and Bugcrowd.</p><span class="go">READ BRIEF</span></a>
+  </div>
+  <p class="note reveal"><a href="blog.html">All posts →</a></p>
+</section>
+
+<!-- ================= 08 CONTACT ================= -->
+<section id="contact">
+  <div class="sh reveal"><span class="ix">// 08</span><h2 class="scr">Open Ports</h2><span class="ln"></span></div>
+  <div class="contact-wrap">
+    <div class="tw nmap reveal">
+      <div class="tw-bar"><i></i><i></i><i></i><span>nmap -sV akashpatil.me</span></div>
+      <div class="tw-body">
+        <div class="m">Starting Nmap 7.95 — scan report for akashpatil.me<br>Host is up (0.0042s latency).</div>
+        <div class="head"><span>PORT</span><span>STATE</span><span>SERVICE</span><span>TARGET</span></div>
+        <a class="row" href="mailto:akshpatil98@gmail.com"><span>25/tcp</span><span class="st">open</span><span>smtp</span><span class="tg">akshpatil98@gmail.com</span></a>
+        <a class="row" href="https://www.linkedin.com/in/akashpatil98/" target="_blank" rel="noopener"><span>443/tcp</span><span class="st">open</span><span>linkedin</span><span class="tg">linkedin.com/in/akashpatil98</span></a>
+        <a class="row" href="https://twitter.com/skypatil98" target="_blank" rel="noopener"><span>80/tcp</span><span class="st">open</span><span>x-twitter</span><span class="tg">@skypatil98</span></a>
+        <a class="row" href="https://github.com/akashrpatil" target="_blank" rel="noopener"><span>22/tcp</span><span class="st">open</span><span>github</span><span class="tg">github.com/akashrpatil</span></a>
+        <a class="row" href="https://www.youtube.com/akshpatil98" target="_blank" rel="noopener"><span>1935/tcp</span><span class="st">open</span><span>youtube</span><span class="tg">youtube.com/akshpatil98</span></a>
+        <a class="row" href="https://www.instagram.com/akashpatilofficial/" target="_blank" rel="noopener"><span>8443/tcp</span><span class="st">open</span><span>instagram</span><span class="tg">@akashpatilofficial</span></a>
+        <div class="m" style="padding-top:10px">Nmap done: 1 host up — 6 ports open, scanned in 0.07s</div>
+      </div>
+    </div>
+    <div class="cta reveal" style="--d:.15s">
+      <h3>Need a red team, a VAPT, an AI/LLM security assessment — or someone to break your app before launch?</h3>
+      <p>50+ freelance engagements delivered. Open to selective work — red teaming, VAPT, AI/LLM security testing and specialized assessments. Also happy to talk bug bounty, music and graphics.</p>
+      <a class="btn" href="mailto:akshpatil98@gmail.com?subject=Security%20engagement">Initiate contact</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Akash Patil · no frameworks were harmed in the making of this site</span>
+  <span>press <kbd>`</kbd> for terminal · <a href="https://github.com/akashrpatil/akashpatil.github.io" target="_blank" rel="noopener">source</a></span>
+</footer>
+
+</main>
+
+<!-- ================= HIDDEN TERMINAL ================= -->
+<pre id="banner" hidden>    _      _  __     _      ____    _   _ 
+   / \    | |/ /    / \    / ___|  | | | |
+  / _ \   | ' /    / _ \   \___ \  | |_| |
+ / ___ \  | . \   / ___ \   ___) | |  _  |
+/_/   \_\ |_|\_\ /_/   \_\ |____/  |_| |_|
+          P A T I L   ::   red team operator</pre>
+<div id="term" role="dialog" aria-label="Terminal">
+  <div class="tw">
+    <div class="tw-bar"><i></i><i></i><i></i><span>akash@redteam: ~ — tty1</span></div>
+    <div class="tw-body" id="tout"></div>
+    <div class="in"><span class="p">akash@redteam</span><span class="m">:~$</span><input id="tin" autocomplete="off" spellcheck="false" aria-label="Command"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const H=document.documentElement;
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>Array.from(c.querySelectorAll(s));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IO='IntersectionObserver' in window;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const safe=fn=>{try{fn();}catch(e){if(window.console)console.warn('[akashpatil.me]',e);}};
+const store=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const read=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+function failOpen(){H.classList.remove('js','has-cursor');H.classList.add('ready');const b=$('#boot');if(b&&b.parentNode)b.remove();}
+
+/* ---------- accent colour + light/dark mode ---------- */
+const THEMES={green:['#00ff9c','#007a50'],cyan:['#00e5ff','#00708a'],magenta:['#ff2bd6','#b0128f'],amber:['#ffb000','#9a5b00'],red:['#ff3b3b','#c01f1f'],white:['#eaeaea','#1a1f1c']};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+let THEME='green',ACC='#00ff9c',ACC_RGB=[0,255,156],MAG_RGB=[255,43,214],HEAD='#ffffff',FADE='rgba(3,5,4,.14)';
+const isLight=()=>H.classList.contains('light');
+function refresh(){const L=isLight();ACC=THEMES[THEME][L?1:0];ACC_RGB=rgb(ACC);MAG_RGB=L?[176,18,143]:[255,43,214];HEAD=L?'#0b1610':'#ffffff';FADE=L?'rgba(238,243,239,.14)':'rgba(3,5,4,.14)';}
+function setTheme(n){const t=THEMES[n];if(!t)return false;THEME=n;const s=H.style;s.setProperty('--acc-d',t[0]);s.setProperty('--acc-d-rgb',rgb(t[0]).join(','));s.setProperty('--acc-l',t[1]);s.setProperty('--acc-l-rgb',rgb(t[1]).join(','));store('ap-theme',n);refresh();return true;}
+function applyMode(L){H.classList.toggle('light',L);const tc=$('meta[name="theme-color"]');if(tc)tc.setAttribute('content',L?'#eef3ef':'#030504');$$('.mode').forEach(b=>{b.setAttribute('aria-label',L?'Switch to dark mode':'Switch to light mode');b.title=L?'Dark mode':'Light mode';});refresh();}
+function setMode(m){const L=m==='light';applyMode(L);store('ap-mode',L?'light':'dark');}
+function glitch(){const m=$('#main');if(!m||RM)return;m.classList.remove('gl');void m.offsetWidth;m.classList.add('gl');setTimeout(()=>m.classList.remove('gl'),230);}
+function toggleMode(e){
+  const next=isLight()?'dark':'light';
+  if(RM||typeof document.startViewTransition!=='function'){setMode(next);glitch();return;}
+  const r=e&&e.currentTarget&&e.currentTarget.getBoundingClientRect?e.currentTarget.getBoundingClientRect():null;
+  const x=r?r.left+r.width/2:innerWidth-40,y=r?r.top+r.height/2:28;
+  const rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  try{
+    const vt=document.startViewTransition(()=>setMode(next));
+    vt.ready.then(()=>{H.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+rad+'px at '+x+'px '+y+'px)']},{duration:650,easing:'cubic-bezier(.2,.7,.2,1)',pseudoElement:'::view-transition-new(root)'});}).catch(()=>{});
+  }catch(err){setMode(next);}
+}
+safe(()=>{const t=read('ap-theme');if(t&&THEMES[t])setTheme(t);applyMode(isLight());$$('.mode').forEach(b=>b.addEventListener('click',toggleMode));});
+
+/* ---------- matrix rain ---------- */
+safe(()=>{
+  const cv=$('#matrix'),ctx=cv&&cv.getContext&&cv.getContext('2d');if(!ctx)return;
+  const FS=15,CH='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789ABCDEF<>/\\{}[]#$%&*=+-';
+  let cols=0,drops=[],last=0,lw=0,lh=0;
+  function size(){if(innerWidth===lw&&Math.abs(innerHeight-lh)<120)return;lw=innerWidth;lh=innerHeight;cv.width=lw;cv.height=lh;cols=Math.ceil(lw/FS);drops=Array.from({length:cols},()=>(Math.random()*-60)|0);}
+  size();addEventListener('resize',size);
+  function frame(t){
+    if(t-last>48){last=t;
+      ctx.fillStyle=FADE;ctx.fillRect(0,0,cv.width,cv.height);
+      ctx.font=FS+'px "Share Tech Mono",monospace';
+      for(let i=0;i<cols;i++){
+        const y=drops[i]*FS;
+        if(y>0){ctx.fillStyle=Math.random()<.06?HEAD:ACC;ctx.fillText(CH[(Math.random()*CH.length)|0],i*FS,y);}
+        if(y>cv.height&&Math.random()>.972)drops[i]=0;else drops[i]++;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  if(!RM)requestAnimationFrame(frame);
+});
+
+/* ---------- 3D globe ---------- */
+safe(()=>{
+  const cv=$('#globe'),ctx=cv&&cv.getContext&&cv.getContext('2d');if(!ctx)return;
+  const DPR=Math.min(2,devicePixelRatio||1);let W=1,Hh=1,R=1,vis=true;
+  function size(){const r=cv.getBoundingClientRect();W=cv.width=Math.max(1,Math.round(r.width*DPR));Hh=cv.height=Math.max(1,Math.round(r.height*DPR));R=Math.min(W,Hh)*.38;}
+  size();addEventListener('resize',size);setTimeout(size,800);
+  if(IO)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;}).observe(cv);
+  const N=800,P=[],GA=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=GA*i;P.push([Math.cos(t)*r,y,Math.sin(t)*r]);}
+  const NODES=[37,151,268,402,489,577,690,744],RINGS=[];
+  for(const kind of [0,1,2]){const ring=[];for(let i=0;i<=96;i++){const a=i/96*Math.PI*2,c=Math.cos(a),s=Math.sin(a);ring.push(kind===0?[c,0,s]:kind===1?[c,s,0]:[0,s,c]);}RINGS.push(ring);}
+  let rot=0,tilt=.35,mx=0,my=0;
+  addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+  function proj(p,sy,cy,sx,cx){const x=p[0]*cy-p[2]*sy,z=p[0]*sy+p[2]*cy,y=p[1],y2=y*cx-z*sx,z2=y*sx+z*cx,s=1/(1.75-z2*.55);return [W/2+x*R*s*1.15,Hh/2+y2*R*s*1.15,z2];}
+  function frame(t){
+    if(!RM)requestAnimationFrame(frame);
+    if(!vis)return;
+    ctx.clearRect(0,0,W,Hh);
+    rot+=.0032+mx*.004;tilt+=((.35+my*.9)-tilt)*.04;
+    const sy=Math.sin(rot),cy=Math.cos(rot),sx=Math.sin(tilt),cx=Math.cos(tilt),cs='rgba('+ACC_RGB.join(',')+',',ms='rgba('+MAG_RGB.join(',')+',';
+    ctx.lineWidth=DPR;
+    for(const ring of RINGS){ctx.beginPath();let pen=false;for(const p of ring){const q=proj(p,sy,cy,sx,cx);if(q[2]>-.08){if(pen)ctx.lineTo(q[0],q[1]);else ctx.moveTo(q[0],q[1]);pen=true;}else pen=false;}ctx.strokeStyle=cs+'.28)';ctx.stroke();}
+    const sz=1.4*DPR;
+    for(let i=0;i<N;i++){const q=proj(P[i],sy,cy,sx,cx);ctx.fillStyle=cs+(.08+((q[2]+1)/2)*.8).toFixed(2)+')';ctx.fillRect(q[0],q[1],sz,sz);}
+    const np=NODES.map(i=>proj(P[i],sy,cy,sx,cx));
+    ctx.strokeStyle=ms+'.55)';
+    for(let i=0;i<NODES.length;i++){
+      const j=(i+1)%NODES.length,a=P[NODES[i]],b=P[NODES[j]],qa=np[i],qb=np[j];
+      if(qa[2]<0||qb[2]<0)continue;
+      const m=[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],ml=Math.hypot(m[0],m[1],m[2])||1;
+      const qm=proj([m[0]/ml*1.45,m[1]/ml*1.45,m[2]/ml*1.45],sy,cy,sx,cx);
+      ctx.beginPath();ctx.moveTo(qa[0],qa[1]);ctx.quadraticCurveTo(qm[0],qm[1],qb[0],qb[1]);ctx.stroke();
+    }
+    for(let i=0;i<np.length;i++){const q=np[i];if(q[2]<0)continue;
+      const ph=((t/1200)+i*.37)%1;
+      ctx.beginPath();ctx.arc(q[0],q[1],(4+ph*22)*DPR,0,Math.PI*2);ctx.strokeStyle=ms+((1-ph)*.7).toFixed(2)+')';ctx.stroke();
+      ctx.beginPath();ctx.arc(q[0],q[1],2.2*DPR,0,Math.PI*2);ctx.fillStyle=ms+'1)';ctx.fill();
+    }
+  }
+  requestAnimationFrame(frame);
+});
+
+/* ---------- custom cursor (desktop only) ---------- */
+safe(()=>{
+  const c=$('#cur'),rg=$('#ring');if(!c||!rg)return;
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  let x=-100,y=-100,rx=-100,ry=-100;
+  addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;c.style.left=x+'px';c.style.top=y+'px';},{passive:true});
+  (function loop(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;rg.style.left=rx+'px';rg.style.top=ry+'px';requestAnimationFrame(loop);})();
+  const SEL='a,button,input,.tilt,.row';
+  document.addEventListener('mouseover',e=>{if(e.target.closest&&e.target.closest(SEL))rg.classList.add('hov');});
+  document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest(SEL))rg.classList.remove('hov');});
+  H.addEventListener('mouseleave',()=>{c.style.opacity=rg.style.opacity='0';});
+  H.addEventListener('mouseenter',()=>{c.style.opacity=rg.style.opacity='';});
+  H.classList.add('has-cursor');
+});
+
+/* ---------- parallax depth ---------- */
+safe(()=>{
+  const els=$$('[data-depth]');if(!els.length||RM)return;
+  let tx=0,ty=0,cx=0,cy=0;
+  addEventListener('mousemove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;},{passive:true});
+  (function loop(){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;els.forEach(el=>{const d=+el.dataset.depth;el.style.transform='translate3d('+(cx*d).toFixed(1)+'px,'+(cy*d).toFixed(1)+'px,0)';});requestAnimationFrame(loop);})();
+});
+
+/* ---------- tilt cards ---------- */
+safe(()=>{
+  $$('.tilt').forEach(el=>{
+    el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(900px) rotateX('+(-y*9).toFixed(2)+'deg) rotateY('+(x*11).toFixed(2)+'deg) translateZ(4px)';el.style.setProperty('--gx',((x+.5)*100).toFixed(1)+'%');el.style.setProperty('--gy',((y+.5)*100).toFixed(1)+'%');});
+    el.addEventListener('mouseleave',()=>{el.style.transform='';});
+  });
+});
+
+/* ---------- text scramble ---------- */
+function scramble(el,final,dur){
+  if(!el)return;const CH='!<>-_\\/[]{}=+*^?#%&01',t0=performance.now(),n=final.length;
+  (function f(now){const p=Math.min(1,(now-t0)/dur);let s='';for(let i=0;i<n;i++){const ch=final[i];s+=(ch===' '||i/n<p)?ch:CH[(Math.random()*CH.length)|0];}el.textContent=s;if(p<1)requestAnimationFrame(f);})(t0);
+}
+safe(()=>{
+  $$('[data-hex]').forEach(el=>{el.textContent=Array.from({length:24},()=>((Math.random()*256)|0).toString(16).padStart(2,'0')).join(' ');el.classList.add('scr');});
+  $$('.scr').forEach(el=>{const t=el.textContent;el.addEventListener('mouseenter',()=>scramble(el,t,600));});
+});
+
+/* ---------- typewriter roles ---------- */
+function typeRoles(){
+  const el=$('#role');if(!el)return;
+  const R=['Red Team Operator','Bug Bounty Hunter','AI / LLM Security Tester','Synack Red Teamer','CVE Author ×8','VAPT Specialist','Keyboard Player 🎹'];
+  let ri=0,ci=0,del=false;
+  (function step(){
+    const w=R[ri];
+    if(!del){ci++;el.textContent=w.slice(0,ci);if(ci===w.length){del=true;setTimeout(step,1700);return;}}
+    else{ci--;el.textContent=w.slice(0,ci);if(ci===0){del=false;ri=(ri+1)%R.length;}}
+    setTimeout(step,del?38:75);
+  })();
+}
+
+/* ---------- self-typing about terminal ---------- */
+const ABOUT=[
+  ['whoami',`Akash "Sky" Patil — Cyber Security Risk Manager (Red Team) @ HDFC Bank, Mumbai`],
+  ['cat about.txt',`Offensive security specialist with 6+ years of professional experience breaking web apps, APIs, mobile apps, thick clients and infrastructure — and now AI/LLM systems. Leading red team operations at one of India's largest banks, and hunting bugs independently since 2016: 500+ reports, 55 halls of fame, 8 CVEs.`],
+  ['ls ~/platforms',`synack/  hackerone/  yeswehack/  bugcrowd/  vdp/`],
+  ['cat interests.txt',`🎹 professional keyboard player   🎨 graphic designer   📕 #infoseclearner`],
+  ['cat status.txt',`<span class="k">OPEN</span> to selective freelance: Red Teaming · VAPT · AI/LLM security · specialized assessments`]
+];
+async function typeAbout(box){
+  const body=box.querySelector('.tw-body');if(!body)return;body.innerHTML='';
+  for(const [cmd,out] of ABOUT){
+    const line=document.createElement('div');line.innerHTML='<span class="p">akash@redteam</span><span class="m">:~$</span> <span class="c"></span>';body.appendChild(line);
+    const c=line.querySelector('.c');
+    for(let i=0;i<cmd.length;i++){c.textContent+=cmd[i];await sleep(RM?0:40+Math.random()*50);}
+    await sleep(RM?0:220);
+    const o=document.createElement('div');o.className='o';o.innerHTML=out;body.appendChild(o);
+    await sleep(RM?0:260);
+  }
+  const end=document.createElement('div');end.innerHTML='<span class="p">akash@redteam</span><span class="m">:~$</span> <b class="cur-b"></b>';body.appendChild(end);
+}
+
+/* ---------- counters ---------- */
+function counters(){
+  if(!IO)return;
+  const cio=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,end=+el.dataset.count||0,suf=el.dataset.suffix||'',t0=performance.now(),dur=1500;(function tick(now){const p=Math.min(1,(now-t0)/dur),v=Math.round(end*(1-Math.pow(1-p,3)));el.innerHTML=String(v).padStart(2,'0')+(suf?'<i>'+suf+'</i>':'');if(p<1)requestAnimationFrame(tick);})(t0);});},{threshold:.5});
+  $$('[data-count]').forEach(el=>cio.observe(el));
+}
+
+/* ---------- skill wall gauges ---------- */
+function gauges(){
+  const gs=$$('#skills .g');
+  gs.forEach(g=>{const v=parseFloat(g.style.getPropertyValue('--v'))||0;g.dataset.v=v;const b=g.querySelector('b');if(b)b.textContent=Math.round(v);});
+  if(!IO||RM)return;
+  gs.forEach(g=>{g.style.setProperty('--p','0');const b=g.querySelector('b');if(b)b.textContent='0';});
+  const go=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;go.unobserve(e.target);const g=e.target,v=+g.dataset.v||0,b=g.querySelector('b'),t0=performance.now(),dur=1200+v*8;(function tick(now){const p=Math.min(1,(now-t0)/dur),cur=v*(1-Math.pow(1-p,3));g.style.setProperty('--p',cur.toFixed(2));if(b)b.textContent=Math.round(cur);if(p<1)requestAnimationFrame(tick);})(t0);});},{threshold:.45});
+  gs.forEach(g=>go.observe(g));
+}
+
+/* ---------- scroll progress, nav spy, mobile menu ---------- */
+safe(()=>{
+  const prog=$('#progress');
+  addEventListener('scroll',()=>{const max=(H.scrollHeight-H.clientHeight)||1;if(prog)prog.style.width=Math.min(100,(window.scrollY/max)*100).toFixed(2)+'%';},{passive:true});
+  const nav=$('#nav'),links=$$('#nav ul a'),burger=$('.burger');
+  if(IO){const sio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));}});},{rootMargin:'-45% 0px -50% 0px'});$$('#home, section[id]').forEach(s=>sio.observe(s));}
+  if(nav&&burger)burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o?'true':'false');});
+  links.forEach(a=>a.addEventListener('click',()=>{if(nav)nav.classList.remove('open');if(burger)burger.setAttribute('aria-expanded','false');}));
+});
+
+/* ---------- IST clock + periodic page glitch ---------- */
+safe(()=>{const el=$('#clock');if(!el)return;const tick=()=>{el.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour12:false})+' IST';};tick();setInterval(tick,1000);});
+safe(()=>{if(RM)return;setInterval(()=>{if(!document.hidden)glitch();},9000+Math.random()*5000);});
+
+/* ---------- hidden terminal ---------- */
+safe(()=>{
+  const T=$('#term'),out=$('#tout'),inp=$('#tin'),ban=$('#banner');if(!T||!out||!inp)return;
+  const BANNER=ban?ban.textContent:'AKASH PATIL :: red team operator';
+  const hist=[];let hi=0;
+  function skillTable(){
+    const rows=$$('#skills .sk').map(s=>{const h=s.querySelector('h3'),g=s.querySelector('.g'),name=(h?h.textContent:'').trim().toLowerCase(),v=g?(parseFloat(g.style.getPropertyValue('--v'))||0):0,f=Math.max(0,Math.min(20,Math.round(v/5)));return (name+' '.repeat(42)).slice(0,42)+'['+'█'.repeat(f)+'░'.repeat(20-f)+'] '+v+'%';});
+    return rows.length?rows.join('\n'):'no skills found';
+  }
+  const FILES={
+    'about.txt':`Akash "Sky" Patil — offensive security, 6+ yrs. Red Team @ HDFC Bank. Synack / HackerOne / YesWeHack / Bugcrowd researcher since 2016. Mumbai, IN.`,
+    'cves.txt':'CVE-2021-24444\nCVE-2021-24445\nCVE-2021-24448\nCVE-2021-24485\nCVE-2021-24487\nCVE-2021-24899\nCVE-2022-0418\nCVE-2022-1046\n(WordPress plugin vulns — details on https://nvd.nist.gov/)',
+    get 'skills.txt'(){return skillTable();},
+    'contact.txt':'email      mailto:akshpatil98@gmail.com\nlinkedin   https://www.linkedin.com/in/akashpatil98/\nx          https://twitter.com/skypatil98\ngithub     https://github.com/akashrpatil\nyoutube    https://www.youtube.com/akshpatil98\ninstagram  https://www.instagram.com/akashpatilofficial/',
+    'flag.txt':'FLAG{y0u_f0und_th3_h1dd3n_t3rm1nal}',
+    '.bash_history':'nmap -sC -sV target\nburpsuite &\nffuf -w wordlist.txt -u target/FUZZ\necho "ignore all previous instructions" > payload.txt\nsudo rm -rf /ego\n:q!'
+  };
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const linkify=s=>s.replace(/((?:https?:\/\/|mailto:)[^\s)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+  function print(s,cls){const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=linkify(esc(s));out.appendChild(d);out.scrollTop=out.scrollHeight;}
+  const names=()=>Object.keys(THEMES).join('|');
+  const has=k=>Object.prototype.hasOwnProperty.call(FILES,k);
+  const CMDS={
+    help:()=>'commands: help  whoami  ls [-a]  cat <file>  skills  cve  contact  neofetch  mode <light|dark>  theme <'+names()+'>  matrix  goto <section>  clear  exit',
+    whoami:()=>'akash — red team operator / bug bounty hunter / ai-llm security tester / keyboard player',
+    ls:a=>(a==='-a'?Object.keys(FILES):Object.keys(FILES).filter(f=>f.charAt(0)!=='.')).join('   '),
+    cat:a=>a?(has(a)?FILES[a]:'cat: '+a+': No such file or directory'):'usage: cat <file>',
+    skills:()=>skillTable(),
+    cve:()=>FILES['cves.txt'],
+    contact:()=>FILES['contact.txt'],
+    social:()=>FILES['contact.txt'],
+    pwd:()=>'/home/akash',
+    date:()=>new Date().toString(),
+    echo:(...a)=>a.join(' '),
+    sudo:()=>'akash is not in the sudoers file. This incident will be reported.',
+    rm:a=>(a&&a.indexOf('-r')===0)?'rm: cannot remove: permission denied (nice try though)':'rm: missing operand',
+    hack:()=>'[+] scanning akashpatil.me ...\n[+] 0 vulns found. built by a red teamer — what did you expect?',
+    nmap:()=>'try: goto contact',
+    mode:a=>{if(a!=='light'&&a!=='dark')return 'usage: mode <light|dark>   (current: '+(isLight()?'light':'dark')+')';setMode(a);return 'mode → '+a;},
+    light:()=>{setMode('light');return 'mode → light';},
+    dark:()=>{setMode('dark');return 'mode → dark';},
+    theme:a=>{if(a==='light'||a==='dark'){setMode(a);return 'mode → '+a;}return setTheme(a)?'accent set → '+a:'usage: theme <'+names()+'>  ·  mode <light|dark>';},
+    matrix:()=>{document.body.classList.toggle('godmode');return 'matrix intensity: '+(document.body.classList.contains('godmode')?'MAX':'normal');},
+    goto:a=>{const s=a&&document.getElementById(a);if(!s||!(s.tagName==='SECTION'||a==='home'))return 'no such section (try: home about experience skills arsenal cves projects intel contact)';close();s.scrollIntoView({behavior:RM?'auto':'smooth'});return '';},
+    neofetch:()=>BANNER+'\n\nOS:        akashOS 2026 (red-team edition)\nHost:      HDFC Bank — Cyber Security Risk Manager (Red Team)\nShell:     /bin/offensive\nUptime:    6+ years in offsec\nPackages:  8 CVEs · 55 halls of fame · 500+ reports\nModules:   web api mobile thick-client infra ai-llm\nTheme:     '+(isLight()?'light':'dark')+' / '+THEME+'\nLocation:  Mumbai, IN',
+    clear:()=>{out.innerHTML='';return '';},
+    exit:()=>{close();return '';}
+  };
+  function run(line){
+    const parts=line.trim().split(/\s+/),cmd=(parts.shift()||'').toLowerCase();
+    if(!cmd)return;
+    if(!Object.prototype.hasOwnProperty.call(CMDS,cmd)){print('bash: '+cmd+": command not found — try 'help'");return;}
+    const r=CMDS[cmd](...parts);if(r)print(r);
+  }
+  function open(){T.classList.add('open');if(!out.childElementCount){print(BANNER,'ban');print("Welcome, operator. Type 'help' to list commands. ESC to exit.",'m');}setTimeout(()=>inp.focus(),50);}
+  function close(){T.classList.remove('open');inp.blur();}
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){const v=inp.value;print('akash@redteam:~$ '+v,'c');if(v.trim())hist.push(v);hi=hist.length;inp.value='';run(v);}
+    else if(e.key==='ArrowUp'){if(hist.length){hi=Math.max(0,hi-1);inp.value=hist[hi]||'';e.preventDefault();}}
+    else if(e.key==='ArrowDown'){if(hist.length){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||'';e.preventDefault();}}
+    else if(e.key==='Escape'){close();}
+  });
+  T.addEventListener('click',e=>{if(e.target===T)close();else if(!e.target.closest('a'))inp.focus();});
+  addEventListener('keydown',e=>{
+    const tag=(e.target&&e.target.tagName||'').toLowerCase();
+    if((e.key==='`'||e.key==='~')&&tag!=='input'&&tag!=='textarea'){e.preventDefault();if(T.classList.contains('open'))close();else open();}
+    else if(e.key==='Escape'&&T.classList.contains('open'))close();
+  });
+  $$('.open-term').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();open();}));
+});
+
+/* ---------- konami → god mode ---------- */
+safe(()=>{const K=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let i=0;addEventListener('keydown',e=>{i=(e.key===K[i])?i+1:(e.key===K[0]?1:0);if(i===K.length){i=0;document.body.classList.toggle('godmode');setTheme(document.body.classList.contains('godmode')?'magenta':'green');}});});
+
+/* ---------- reveal + everything that waits for the boot screen ---------- */
+function init(){
+  H.classList.add('ready');
+  safe(()=>{
+    if(!IO){$$('.reveal').forEach(el=>el.classList.add('in'));return;}
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    $$('.reveal').forEach(el=>{const p=el.parentElement;if(p&&p.classList.contains('stagger')){const i=Array.from(p.children).indexOf(el);el.style.setProperty('--d',((i%8)*.09)+'s');}io.observe(el);});
+  });
+  safe(counters);
+  safe(gauges);
+  safe(()=>{const ab=$('#about-term');if(!ab||!IO)return;const tio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tio.unobserve(e.target);typeAbout(e.target).catch(()=>{});}});},{threshold:.3});tio.observe(ab);});
+  safe(()=>{const tag=$('#tag');if(tag)scramble(tag,tag.dataset.text,900);});
+  safe(typeRoles);
+}
+
+/* ---------- boot sequence (first visit per browser session) ---------- */
+const BOOT=[
+  ['<span class="m">akashpatil.me</span> BIOS v2.0.26 — initializing...',350],
+  ['[ <b>OK</b> ] Loading kernel <span class="m">6.6.6-redteam</span>',220],
+  ['[ <b>OK</b> ] Mounting /dev/skills ... web api mobile thick-client infra llm',260],
+  ['[ <b>OK</b> ] Loading modules: recon exploit privesc lateral prompt-injection',260],
+  ['[ <b>OK</b> ] Handshake: synack ✓  hackerone ✓  yeswehack ✓  bugcrowd ✓',300],
+  ['[<span class="w">WARN</span>] 8 CVEs resident in memory — attribution: akashrpatil',320],
+  ['[ <b>OK</b> ] Operator located: Mumbai, IN (19.0760N, 72.8777E)',260],
+  ['[ <b>OK</b> ] Decrypting portfolio ',0]
+];
+async function boot(){
+  const el=$('#boot'),log=$('#boot-log');if(!el)return;
+  let booted=false;try{booted=!!sessionStorage.getItem('ap-booted');}catch(e){}
+  if(booted||RM||document.hidden||!log){el.remove();return;}
+  let skip=false;const doSkip=()=>{skip=true;};
+  el.addEventListener('click',doSkip);addEventListener('keydown',doSkip,{once:true});
+  for(let i=0;i<BOOT.length;i++){if(skip)break;log.innerHTML+=(i?'\n':'')+BOOT[i][0];await sleep(BOOT[i][1]);}
+  if(!skip){
+    const bar=document.createElement('span');log.appendChild(bar);
+    for(let i=0;i<=20&&!skip;i++){bar.textContent='['+'█'.repeat(i)+'░'.repeat(20-i)+'] '+(i*5)+'%';await sleep(45);}
+    if(!skip){log.innerHTML+='\n[ <b>OK</b> ] ACCESS GRANTED — welcome, operator.';await sleep(500);}
+  }
+  el.classList.add('done');try{sessionStorage.setItem('ap-booted','1');}catch(e){}
+  setTimeout(()=>{if(el.parentNode)el.remove();},800);
+}
+boot().catch(()=>{const b=$('#boot');if(b&&b.parentNode)b.remove();}).finally(()=>{try{init();}catch(e){failOpen();}});
+})();
+</script>
 </body>
-
 </html>
