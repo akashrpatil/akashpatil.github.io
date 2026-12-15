@@ -1,296 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <title>Bug Bounty Note Keeping tools</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
-    <link rel="canonical" href="https://akashpatil.me/bug-bounty-notes.html">
-    <meta property="og:url" content="https://akashpatil.me/bug-bounty-notes.html"/>
-    <meta property="og:title" content="Bug Bounty Note Keeping Tools"/>
-    <meta property="og:description" content="Bug Bounty Note Keeping Tools."/>
-    <meta property="og:site_name" content="akashpatil.me"/>
-    <meta property="og:image" content="https://github.com/ehrishirajsharma/swiftness-static/raw/master/Assets/main-view.png"/>
-    <meta property="og:image:secure_url" content="https://github.com/ehrishirajsharma/swiftness-static/raw/master/Assets/main-view.png">
-    <meta property="og:image:alt" content="bugbountytools">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Bug Bounty Note Keeping tools - akashpatil.me">                                                                                                                            
-    <meta name="twitter:description" content="Bug Bounty Note Keeping tools">
-    <meta name="twitter:site" content="@skypatil98">     
-    <meta name="twitter:image" content="https://akashpatil.me/img/blog/swift.jpg">
-                                                   
-    <link rel="icon" type="image/x-icon" href="img/favi.png">
-    <!-- Template Google Fonts -->
-    <link href="https://fonts.googleapis.com/css?family=Poppins:400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,400i,600,600i,700" rel="stylesheet">
-
-    <!-- Template CSS Files -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/preloader.min.css" rel="stylesheet">
-    <link href="css/circle.css" rel="stylesheet">
-    <link href="css/font-awesome.min.css" rel="stylesheet">
-    <link href="css/fm.revealator.jquery.min.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
-
-    <!-- CSS Skin File -->
-    <link href="css/skins/yellow.css" rel="stylesheet">
-
-    <!-- Live Style Switcher - demo only -->
-    <link rel="alternate stylesheet" type="text/css" title="blue" href="css/skins/blue.css" />
-    <link rel="alternate stylesheet" type="text/css" title="green" href="css/skins/green.css" />
-    <link rel="alternate stylesheet" type="text/css" title="yellow" href="css/skins/yellow.css" />
-    <link rel="alternate stylesheet" type="text/css" title="blueviolet" href="css/skins/blueviolet.css" />
-    <link rel="alternate stylesheet" type="text/css" title="goldenrod" href="css/skins/goldenrod.css" />
-    <link rel="alternate stylesheet" type="text/css" title="magenta" href="css/skins/magenta.css" />
-    <link rel="alternate stylesheet" type="text/css" title="orange" href="css/skins/orange.css" />
-    <link rel="alternate stylesheet" type="text/css" title="purple" href="css/skins/purple.css" />
-    <link rel="alternate stylesheet" type="text/css" title="red" href="css/skins/red.css" />
-    <link rel="alternate stylesheet" type="text/css" title="yellowgreen" href="css/skins/yellowgreen.css" />
-    <link rel="stylesheet" type="text/css" href="css/styleswitcher.css" />
-
-    <!-- Modernizr JS File -->
-    <script src="js/modernizr.custom.js"></script>
-    
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9055502209907299"
-     crossorigin="anonymous"></script>
-    
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug Bounty Note Keeping Tools — Akash Patil</title>
+<meta name="description" content="Note-taking tools that work best for bug bounty — Notion, SwiftnessX, Discord, ClickUp and Evernote — for keeping recon notes and avoiding duplicates on big-scope programs.">
+<link rel="canonical" href="https://akashpatil.me/bug-bounty-notes.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bug Bounty Note Keeping Tools">
+<meta property="og:description" content="Notion, SwiftnessX, Discord, ClickUp and Evernote compared for bug bounty recon notes.">
+<meta property="og:image" content="https://akashpatil.me/img/blog/swift.jpg">
+<meta property="og:url" content="https://akashpatil.me/bug-bounty-notes.html">
+<meta property="article:published_time" content="2021-08-18">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@skypatil98">
+<meta name="twitter:creator" content="@skypatil98">
+<meta name="theme-color" content="#030504">
+<link rel="icon" type="image/png" href="img/favi.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/cyber.css?v=1">
+<script>(function(h){h.className+=' js';try{if(localStorage.getItem('ap-mode')==='light'){h.className+=' light';var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute('content','#eef3ef');}}catch(e){}})(document.documentElement);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VXQGHZ8JGY"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VXQGHZ8JGY');</script>
+<!-- AdSense is off. To show ads on this post, uncomment the next line. -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9055502209907299" crossorigin="anonymous"></script> -->
+<script defer src="js/cyber.js?v=1"></script>
 </head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas><div class="scanlines" aria-hidden="true"></div><div id="progress" aria-hidden="true"></div>
 
-<body class="blog-post">
-<!-- Live Style Switcher Starts - demo only -->
-<div id="switcher" class="">
-    <div class="content-switcher">
-        <h4>STYLE SWITCHER</h4>
-        <ul>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('purple');" title="purple" class="color"><img src="img/styleswitcher/purple.png" alt="purple"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('red');" title="red" class="color"><img src="img/styleswitcher/red.png" alt="red"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('blueviolet');" title="blueviolet" class="color"><img src="img/styleswitcher/blueviolet.png" alt="blueviolet"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('blue');" title="blue" class="color"><img src="img/styleswitcher/blue.png" alt="blue"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('goldenrod');" title="goldenrod" class="color"><img src="img/styleswitcher/goldenrod.png" alt="goldenrod"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('magenta');" title="magenta" class="color"><img src="img/styleswitcher/magenta.png" alt="magenta"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('yellowgreen');" title="yellowgreen" class="color"><img src="img/styleswitcher/yellowgreen.png" alt="yellowgreen"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('orange');" title="orange" class="color"><img src="img/styleswitcher/orange.png" alt="orange"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('green');" title="green" class="color"><img src="img/styleswitcher/green.png" alt="green"/></a>
-            </li>
-            <li>
-                <a href="#" onclick="setActiveStyleSheet('yellow');" title="yellow" class="color"><img src="img/styleswitcher/yellow.png" alt="yellow"/></a>
-            </li>
-        </ul>
+<nav id="nav" aria-label="Main">
+  <a class="logo" href="./"><span class="lp">root@</span><b>akashpatil.me</b>:~# <span class="blink">_</span></a>
+  <ul><li><a href="./">Home</a></li><li><a href="about.html">About</a></li><li><a href="portfolio.html">Trophies</a></li><li><a href="blog.html" class="active">Intel</a></li><li><a href="./#contact">Contact</a></li></ul>
+  <div class="nav-r"><button class="mode" type="button" aria-label="Switch to light mode" title="Light mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+</nav>
 
-       <div id="hideSwitcher">&times;</div>
-    </div>
-</div>
-<div id="showSwitcher" class="styleSecondColor"><i class="fa fa-cog fa-spin"></i></div>
-<!-- Live Style Switcher Ends - demo only -->
-<!-- Header Starts -->
-<header class="header" id="navbar-collapse-toggle">
-    <!-- Fixed Navigation Starts -->
-    <ul class="icon-menu d-none d-lg-block revealator-slideup revealator-once revealator-delay1">
-        <li class="icon-box">
-            <i class="fa fa-home"></i>
-            <a href="index.html">
-                <h2>Home</h2>
-            </a>
-        </li>
-        <li class="icon-box">
-            <i class="fa fa-user"></i>
-            <a href="about.html">
-                <h2>About</h2>
-            </a>
-        </li>
-        <li class="icon-box">
-            <i class="fa fa-briefcase"></i>
-            <a href="portfolio.html">
-                <h2>Portfolio</h2>
-            </a>
-        </li>
-        <li class="icon-box">
-            <i class="fa fa-envelope-open"></i>
-            <a href="contact.html">
-                <h2>Contact</h2>
-            </a>
-        </li>
-        <li class="icon-box active">
-            <i class="fa fa-comments"></i>
-            <a href="blog.html">
-                <h2>Blog</h2>
-            </a>
-        </li>
-    </ul>
-    <!-- Fixed Navigation Ends -->
-    <!-- Mobile Menu Starts -->
-    <nav role="navigation" class="d-block d-lg-none">
-        <div id="menuToggle">
-            <input type="checkbox" />
-            <span></span>
-            <span></span>
-            <span></span>
-            <ul class="list-unstyled" id="menu">
-                <li><a href="index.html"><i class="fa fa-home"></i><span>Home</span></a></li>
-                <li><a href="about.html"><i class="fa fa-user"></i><span>About</span></a></li>
-                <li><a href="portfolio.html"><i class="fa fa-folder-open"></i><span>Portfolio</span></a></li>
-                <li><a href="contact.html"><i class="fa fa-envelope-open"></i><span>Contact</span></a></li>
-                <li class="active"><a href="blog.html"><i class="fa fa-comments"></i><span>Blog</span></a></li>
-            </ul>
-        </div>
-    </nav>
-    <!-- Mobile Menu Ends -->
-</header>
-<!-- Header Ends -->
-<!-- Page Title Starts -->
-<section class="title-section text-left text-sm-center revealator-slideup revealator-once revealator-delay1">
-    <h1>my <span>blog</span></h1>
-    <span class="title-bg">posts</span>
-</section>
-<!-- Page Title Ends -->
-<!-- Main Content Starts -->
-<section class="main-content revealator-slideup revealator-once revealator-delay1">
-    <div class="container">
-        <div class="row">
-            <!-- Article Starts -->
-            <article class="col-12">
-                <!-- Meta Starts -->
-                <div class="meta open-sans-font">
-                    <span><i class="fa fa-user"></i>Akash Patil</span>
-                    <span class="date"><i class="fa fa-calendar"></i> 18 Aug 2021</span>
-                    <span><i class="fa fa-tags"></i>#note #notekeeping #tools #bugbounty #bugbountytips</span>
-                </div>
-                <!-- Meta Ends -->
-                <!-- Article Content Starts -->
-                <h1 class="text-uppercase text-capitalize">Bug Bounty Note Keeping tools</h1>
-                <img src="img/blog/blog-post-7.gif" class="img-fluid" alt="Blog image"/>
-                <div class="blog-excerpt open-sans-font pb-5">
-                    <p>In this blog, We will be sharing few note-taking tools that are best for bug bounty. If you are hacking on big scope program, then you need a tool to keep your recon notes and prevent duplication.
-                        A collection of awesome note-taking apps, plugins and techiques for pentest report generation, bug-bounty hunting & building a knowledge base </p>
-                        <div align="center"> 
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9055502209907299" crossorigin="anonymous"></script>
-                    <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-9055502209907299" data-ad-slot="3713241114"></ins>
-                   <script>
-                  (adsbygoogle = window.adsbygoogle || []).push({});
-                   </script>
-                    </div>
-                    <h2>Notion</h2>
-                     <img src="img/blog/notion.gif" class="img-fluid" alt="notion"/>
-                    <p>Notion is best for taking notes as it is easier to use. I am personally using this with my automated recon tools.</p>
-                    Features:-
-                     <ul>
-                     <li>Good Nesting controls</li>
-                      <li>Unlimited pages</li>
-                      <li>You can share your page with anyone</li>
-                      <li>Provides API (Good for automation</li>
-                      <li>Easy to use and free</li>
-                      <li>Easily Accessible</li>
-                    </ul><br />
-                      <h2>SwiftnessX</h2>
-                       <img src="img/blog/swift.jpg" class="img-fluid" alt="Swiftness"/>
-                    <p>A cross-platform note-taking & target-tracking app for penetration testers.</p>
-                     Features:-
-                     <ul>
-                     <li>Open Source</li>
-                      <li>Unlimited pages</li>
-                      <li>Targeted for Penteter & Bug hunters</li>
-                      <li>Easy to use and free</li>
-                      <li>Easily Accessible & Available in Website, Windows, Android & Mac</li>
-                      <li><a href="https://bit.ly/3sjgjN6">You can download it from Here: </a></li>
-                    </ul><br />
-                      <h2>Discord</h2>
-                      <img src="img/blog/discord.jpg" class="img-fluid" alt="Discord"/>
-                    <p>Discord is a VoIP, instant messaging and digital distribution platform. Users communicate with voice calls, video calls, text messaging, media and files in private chats or as part of communities called "servers".</p>
-                     Features:-
-                     <ul>
-                      <li>Open Source</li>
-                      <li>Unlimited pages</li>
-                      <li>Targeted for Penteter & Bug hunters</li>
-                      <li>Easy to use and free</li>
-                      <li>Easily Accessible & Available in Website, Windows, Android & Mac</li>
-                      <li>You can download it from Here: <a href="https://bit.ly/3sjgjN6"></a></li>
-                    </ul><br />
-                    <h2>ClickUp</h2>
-                     <img src="img/blog/click.jpg" class="img-fluid" alt="Clickup"/>
-                    <p>1,000+ integrations to easily import and sync so you can manage your projects in one place. Stop switching between multiple tools. With ClickUp, manage everything in one software.</p>
-                    Features:-
-                     <ul>
-                     <li>Easy to use</li>
-                      <li>API access</li>
-                      <li>Good UI</li>
-                      <li>Browser Extension </li>
-                      <li>Many templates</li>
-                      <li><a href="https://bit.ly/3snbLW2">You can download it from Here: </a></li>
-                    </ul><br />
-                   <h2>EverNote</h2>
-                   <img src="img/blog/evernote.jpg" class="img-fluid" alt="evernote"/>
-                    <p>Evernote is an app designed for note taking, organizing, task management, and archiving. It is developed by the Evernote Corporation, headquartered in Redwood City, California. The app allows users to create notes, which can be text, drawings, photographs, audio, or saved web content.</p>
-                    Features:-
-                     <ul>
-                     <li>Sharing feature</li>
-                      <li>API access</li>
-                      <li>Good UI</li>
-                      <li>Browser Extension </li>
-                      <li>Few Nesting controls</li>
-                      <li><a href="https://bit.ly/3qcFsX6">Check this site for more info about this</a></li>
-                    </ul><br />
-                    <div align="center"> 
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9055502209907299" crossorigin="anonymous"></script>
-                    <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-9055502209907299" data-ad-slot="3713241114"></ins>
-                   <script>
-                  (adsbygoogle = window.adsbygoogle || []).push({});
-                   </script>
-                    </div>
-                    <p>Which one is Best?
-If you looking for simple and fast site, then go for Notion as it provides many controls in a fast way and it provides many templates. But if you want to do automation stuff, then Discord is best place where BOT's can make your recon fast and easy. 
-</p><br />
-Like, Share & Comment
-                </div>
-                
-                <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="skypatil" data-color="#FFDD00" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
-               
-                <div id="hyvor-talk-view"></div>
-                <script type="text/javascript">
-                var HYVOR_TALK_WEBSITE = 5972;
-                var HYVOR_TALK_CONFIG = {
-                url: false,
-                id: false
-                    };
-                </script>
-                <script async type="text/javascript" src="//talk.hyvor.com/web-api/embed.js"></script>
-                <!-- Article Content Ends -->
-            </article>
-            <!-- Article Ends -->
-        </div>
-    </div>
-</section>
-<!-- Template JS Files -->
-<script src="js/jquery-3.5.0.min.js"></script>
-<script src="js/styleswitcher.js"></script>
-<script src="js/preloader.min.js"></script>
-<script src="js/fm.revealator.jquery.min.js"></script>
-<script src="js/imagesloaded.pkgd.min.js"></script>
-<script src="js/masonry.pkgd.min.js"></script>
-<script src="js/classie.js"></script>
-<script src="js/cbpGridGallery.js"></script>
-<script src="js/jquery.hoverdir.js"></script>
-<script src="js/popper.min.js"></script>
-<script src="js/bootstrap.js"></script>
-<script src="js/custom.js"></script>
+<main id="main" class="wrap">
+  <header class="post-head">
+    <div class="crumbs reveal"><a href="./">~</a> / <a href="blog.html">intel</a> / bug-bounty-note-keeping-tools.md</div>
+    <h1 class="reveal" style="--d:.08s">Bug Bounty Note Keeping Tools</h1>
+    <div class="post-meta reveal" style="--d:.16s"><span>Akash Patil</span><span><time datetime="2021-08-18">18 Aug 2021</time></span><span data-readtime>4 min read</span></div>
+    <div class="tags reveal" style="--d:.2s"><span>#note</span><span>#notekeeping</span><span>#tools</span><span>#bugbounty</span><span>#bugbountytips</span></div>
+  </header>
 
+  <div class="post-wrap">
+    <article class="prose" data-toc>
+      <figure class="hero-img"><img src="img/blog/blog-post-7.gif" alt="Bug bounty note keeping tools"></figure>
+      <p>In this post I'm sharing a few note-taking tools that work best for bug bounty. If you're hacking on a big-scope program, you need a tool to keep your recon notes and prevent duplication. Here's a collection of note-taking apps, plugins and techniques for pentest report generation, bug bounty hunting and building a knowledge base.</p>
+
+      <h2>Notion</h2>
+      <figure><img src="img/blog/notion.gif" alt="Notion" loading="lazy"></figure>
+      <p>Notion is the best for taking notes as it's easy to use. I personally use it with my automated recon tools.</p>
+      <p><strong>Features</strong></p>
+      <ul><li>Good nesting controls</li><li>Unlimited pages</li><li>Share any page with anyone</li><li>Provides an API (good for automation)</li><li>Easy to use and free</li><li>Easily accessible</li></ul>
+
+      <h2>SwiftnessX</h2>
+      <figure><img src="img/blog/swift.jpg" alt="SwiftnessX" loading="lazy"></figure>
+      <p>A cross-platform note-taking and target-tracking app for penetration testers.</p>
+      <p><strong>Features</strong></p>
+      <ul><li>Open source</li><li>Unlimited pages</li><li>Built for pentesters and bug hunters</li><li>Easy to use and free</li><li>Available on web, Windows, Android and Mac</li><li><a href="https://bit.ly/3sjgjN6">Download SwiftnessX</a></li></ul>
+
+      <h2>Discord</h2>
+      <figure><img src="img/blog/discord.jpg" alt="Discord" loading="lazy"></figure>
+      <p>Discord is a VoIP, instant messaging and digital distribution platform. Users communicate with voice calls, video calls, text messaging, media and files in private chats or as part of communities called "servers".</p>
+      <p><strong>Features</strong></p>
+      <ul><li>Servers and channels to organise targets and recon output</li><li>Webhooks and bots — pipe recon results straight into a channel</li><li>Search across everything you've posted</li><li>Free, with apps for web, Windows, macOS, Linux, Android and iOS</li><li><a href="https://discord.com/download">Download Discord</a></li></ul>
+
+      <h2>ClickUp</h2>
+      <figure><img src="img/blog/click.jpg" alt="ClickUp" loading="lazy"></figure>
+      <p>1,000+ integrations to easily import and sync so you can manage your projects in one place. Stop switching between multiple tools — with ClickUp, you manage everything in one piece of software.</p>
+      <p><strong>Features</strong></p>
+      <ul><li>Easy to use</li><li>API access</li><li>Good UI</li><li>Browser extension</li><li>Many templates</li><li><a href="https://bit.ly/3snbLW2">Get ClickUp</a></li></ul>
+
+      <h2>Evernote</h2>
+      <figure><img src="img/blog/evernote.jpg" alt="Evernote" loading="lazy"></figure>
+      <p>Evernote is an app designed for note taking, organizing, task management, and archiving. It is developed by the Evernote Corporation, headquartered in Redwood City, California. The app allows users to create notes, which can be text, drawings, photographs, audio, or saved web content.</p>
+      <p><strong>Features</strong></p>
+      <ul><li>Sharing</li><li>API access</li><li>Good UI</li><li>Browser extension</li><li>Some nesting controls</li><li><a href="https://bit.ly/3qcFsX6">More about Evernote</a></li></ul>
+
+      <h2>Which One Is Best?</h2>
+      <p>If you're looking for something simple and fast, go for Notion — it gives you lots of control quickly and comes with plenty of templates. But if you want to automate, Discord is the best place: bots can make your recon fast and easy.</p>
+    </article>
+    <aside class="toc" aria-label="Contents"><div class="toc-h">// CONTENTS</div><ol id="toc"></ol></aside>
+  </div>
+
+  <div class="post-foot"><span class="share">SHARE <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fakashpatil.me%2Fbug-bounty-notes.html&amp;text=Bug%20Bounty%20Note%20Keeping%20Tools&amp;via=skypatil98">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fakashpatil.me%2Fbug-bounty-notes.html">LinkedIn</a></span><a href="blog.html">← ALL INTEL</a></div>
+  <nav class="pn" aria-label="More posts">
+    <a class="card" href="blog.html"><span class="dir">← ALL POSTS</span><span class="t">Back to Intel</span></a>
+    <a class="card nx" href="log4j-guide-book.html"><span class="dir">NEXT →</span><span class="t">CVE-2021-44228 — Log4Shell: Start to End Guidebook</span></a>
+  </nav>
+</main>
+
+<footer><span>© 2026 Akash Patil · <a href="./">akashpatil.me</a></span><span><a href="https://github.com/akashrpatil">GitHub</a> · <a href="https://www.linkedin.com/in/akashpatil98/">LinkedIn</a> · <a href="https://twitter.com/skypatil98">X</a> · <a href="https://medium.com/@skypatil">Medium</a></span></footer>
 </body>
-
-
 </html>
